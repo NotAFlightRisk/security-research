@@ -269,6 +269,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'An XML parser follows external entities, so a document can pull in local files or internal URLs.'
   },
+  'CWE-617': {
+    name: 'Reachable Assertion',
+    kind: 'crash',
+    about: 'Input can trip an assertion, which stops the program dead.'
+  },
   'CWE-639': {
     name: 'Authorization Bypass Through User-Controlled Key',
     kind: 'access-control',
