@@ -50,6 +50,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Input gets decoded twice, so a check that ran after the first pass never saw what finally gets used.'
   },
+  'CWE-180': {
+    name: 'Incorrect Behavior Order: Validate Before Canonicalize',
+    kind: 'decoding',
+    about:
+      "Input gets checked before it's normalised, so something that looked harmless turns into something else afterwards."
+  },
   'CWE-184': {
     name: 'Incomplete List of Disallowed Inputs',
     kind: 'filter-bypass',
