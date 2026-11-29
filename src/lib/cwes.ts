@@ -204,6 +204,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       "Change an id in a request and you get someone else's data, because nothing checks it's yours."
   },
+  'CWE-640': {
+    name: 'Weak Password Recovery Mechanism for Forgotten Password',
+    kind: 'auth-bypass',
+    about: "The forgotten-password flow can be used to get into someone else's account."
+  },
   'CWE-674': {
     name: 'Uncontrolled Recursion',
     kind: 'recursion',
