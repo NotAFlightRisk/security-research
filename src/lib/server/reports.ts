@@ -12,8 +12,20 @@ const files = import.meta.glob<string>('/reports/*.md', {
   eager: true
 });
 
-const date = /^\d{4}-\d{2}-\d{2}$/;
 const https = /^https:\/\/\S+$/;
+const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const lists = ['cwes', 'packages', 'fixes', 'credits', 'timeline', 'links'] as const;
+
+// a real day that's already been, so 2026-02-30 and typos from the future both fail
+const isPastDay = (day: unknown) =>
+  typeof day === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+  !isNaN(Date.parse(day)) &&
+  new Date(day).toISOString().startsWith(day) &&
+  day <= new Date().toISOString().slice(0, 10);
+
+const items = <T>(value: T[] | undefined): Partial<T>[] =>
+  Array.isArray(value) ? value.map((item) => item ?? {}) : [];
 
 /** Everything wrong with a report's frontmatter, so a bad file fails the build with a reason */
 export function problems(data: Frontmatter): string[] {
@@ -32,32 +44,39 @@ export function problems(data: Frontmatter): string[] {
   want(severities.includes(data.severity), `severity "${data.severity}" isn't one`);
   want((data.cvss === undefined) === (data.score === undefined), 'cvss and score come as a pair');
   want(data.cvss === undefined || /^CVSS:[34]\.\d\//.test(data.cvss), 'cvss should be a vector');
-  want(data.score === undefined || (data.score >= 0 && data.score <= 10), 'score is 0 to 10');
-  want(data.cwes?.length, 'needs at least one CWE');
-  data.cwes?.forEach((id) => want(cwes[id], `${id} isn't in src/lib/cwes.ts`));
+  want(
+    data.score === undefined ||
+      (typeof data.score === 'number' && data.score >= 0 && data.score <= 10),
+    'score is a number from 0 to 10'
+  );
+  lists.forEach((key) =>
+    want(data[key] === undefined || Array.isArray(data[key]), `${key} should be a list`)
+  );
+  want(items(data.cwes).length, 'needs at least one CWE');
+  items(data.cwes).forEach((id) => want(cwes[String(id)], `${id} isn't in src/lib/cwes.ts`));
   want(data.kind === undefined || isKind(data.kind), `kind "${data.kind}" isn't in kinds.ts`);
   want(isEcosystem(data.ecosystem), `ecosystem "${data.ecosystem}" isn't in ecosystems.ts`);
-  want(data.packages?.length, 'needs at least one package');
-  data.packages?.forEach(({ name, affected, patched }) => {
+  want(items(data.packages).length, 'needs at least one package');
+  items(data.packages).forEach(({ name, affected, patched }) => {
     want(text(name) && text(affected), 'each package needs a name and affected range');
     want(patched === undefined || text(patched), `quote ${name}'s patched version`);
   });
-  data.fixes?.forEach((url) => want(https.test(url), `fix "${url}" isn't a link`));
-  want(data.credits?.length, 'needs credits');
-  data.credits?.forEach(({ login, role }) => {
-    want(/^[\w-]+$/.test(login), `credit "${login}" isn't a GitHub login`);
-    want(role in roles, `role "${role}" isn't one of GitHub's`);
+  items(data.fixes).forEach((url) => want(https.test(String(url)), `fix "${url}" isn't a link`));
+  want(items(data.credits).length, 'needs credits');
+  items(data.credits).forEach(({ login, role }) => {
+    want(/^[\w-]+$/.test(String(login)), `credit "${login}" isn't a GitHub login`);
+    want(String(role) in roles, `role "${role}" isn't one of GitHub's`);
   });
-  data.timeline?.forEach(({ date: day, event }) => {
-    want(date.test(day) && !isNaN(Date.parse(day)), `timeline date "${day}" isn't YYYY-MM-DD`);
-    want(event in milestones, `timeline event "${event}" isn't one`);
+  items(data.timeline).forEach(({ date, event }) => {
+    want(isPastDay(date), `timeline date "${date}" isn't a real YYYY-MM-DD that's been`);
+    want(String(event) in milestones, `timeline event "${event}" isn't one`);
   });
   want(
-    data.timeline?.some(({ event }) => event === 'published'),
+    items(data.timeline).some(({ event }) => event === 'published'),
     'needs a published date'
   );
-  data.links?.forEach(({ label, url }) =>
-    want(text(label) && https.test(url), `link "${label}" needs a label and https url`)
+  items(data.links).forEach(({ label, url }) =>
+    want(text(label) && https.test(String(url)), `link "${label}" needs a label and https url`)
   );
   return found;
 }
@@ -66,6 +85,7 @@ const split = (raw: string) => raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
 
 async function load(path: string, raw: string): Promise<Report> {
   const slug = path.split('/').pop()!.replace(/\.md$/, '');
+  if (!slugPattern.test(slug)) throw new Error(`${path} should be named in lowercase-with-hyphens`);
   const [, yaml, markdown] = split(raw) ?? [];
   if (!yaml) throw new Error(`${path} has no frontmatter`);
 
@@ -91,11 +111,16 @@ async function load(path: string, raw: string): Promise<Report> {
 
 let cache: Promise<Report[]> | undefined;
 
+async function loadAll() {
+  const all = await Promise.all(Object.entries(files).map(([path, raw]) => load(path, raw)));
+  if (!all.length) throw new Error('No reports in reports/, so there is nothing to build');
+  return all.toSorted(
+    (a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug)
+  );
+}
+
 /** Every report, newest first */
-export const reports = () =>
-  (cache ??= Promise.all(Object.entries(files).map(([path, raw]) => load(path, raw))).then((all) =>
-    all.toSorted((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug))
-  ));
+export const reports = () => (cache ??= loadAll());
 
 export async function report(slug: string) {
   return (await reports()).find((report) => report.slug === slug);
