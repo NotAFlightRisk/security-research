@@ -19,8 +19,10 @@
   <header>
     <p class="tags">
       <KindIcon kind={report.kind} tile />
-      <span class="kind">{kinds[report.kind].name}</span>
-      <Severity severity={report.severity} score={report.score} />
+      <span class="kind">
+        {kinds[report.kind].name}
+        <Severity severity={report.severity} score={report.score} />
+      </span>
     </p>
     <h1>{report.title}</h1>
     <div class="byline">
@@ -103,12 +105,14 @@
 
   .tags {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xs) var(--space-s);
+    gap: var(--space-s);
 
     & .kind {
+      display: grid;
+      gap: var(--space-2xs);
       font-weight: var(--weight-strong);
+      line-height: var(--leading-tight);
     }
   }
 
