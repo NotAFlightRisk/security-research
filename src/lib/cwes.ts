@@ -16,6 +16,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A file path built from input can climb out of the folder it was meant for with a few ../.'
   },
+  'CWE-23': {
+    name: 'Relative Path Traversal',
+    kind: 'path-traversal',
+    about:
+      "A relative path from input, ../ and all, reaches files outside the folder it's meant to stay in."
+  },
   'CWE-77': {
     name: "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
     kind: 'command-injection',
