@@ -18,11 +18,12 @@
   --button-press: #00000033;
   --star: light-dark(#b07800, var(--accent));
 
-  --severity-low: light-dark(#1d6b8a, #7cc4e0);
-  --severity-medium: light-dark(#8a5a00, #f5c451);
-  --severity-high: light-dark(#b23c0a, #fb9a5c);
-  --severity-critical: light-dark(#b3123a, #ff7a98);
+  --severity-low: light-dark(#17607b, #8ed0ea);
+  --severity-medium: light-dark(#7a4f00, #f7cd6b);
+  --severity-high: light-dark(#9f3409, #fdac78);
+  --severity-critical: light-dark(#a00f33, #ff93ab);
   --chip-tint: 14%;
+  --cell-tint: 9%;
 
   --code-bg: light-dark(#e6eaf0, #0e1319);
   --code-foreground: var(--text);

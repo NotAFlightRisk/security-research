@@ -49,7 +49,7 @@
   }
 
   .score {
+    font-weight: var(--weight-strong);
     font-variant-numeric: tabular-nums;
-    opacity: 0.8;
   }
 </style>
