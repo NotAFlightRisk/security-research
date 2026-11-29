@@ -4,6 +4,12 @@ export type Cwe = { name: string; kind: KindKey; about: string };
 
 /** Names as MITRE gives them, kept to the ones our reports use */
 export const cwes: Record<string, Cwe> = {
+  'CWE-20': {
+    name: 'Improper Input Validation',
+    kind: 'bug',
+    about:
+      "Input gets used without checking it's the shape it should be, so odd values reach code that never expected them."
+  },
   'CWE-79': {
     name: "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
     kind: 'xss',
@@ -21,6 +27,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'filter-bypass',
     about:
       'A blocklist that forgets some of the bad inputs, so the ones it forgot get straight through.'
+  },
+  'CWE-248': {
+    name: 'Uncaught Exception',
+    kind: 'crash',
+    about: 'An error nothing catches takes the whole process down.'
   },
   'CWE-295': {
     name: 'Improper Certificate Validation',
@@ -51,6 +62,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'ssrf',
     about:
       'The server can be made to send requests wherever the attacker likes, including internal services only it can reach.'
+  },
+  'CWE-1321': {
+    name: "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')",
+    kind: 'prototype-pollution',
+    about:
+      'Input can set properties on Object.prototype, which then turn up on every object in the program.'
   },
   'CWE-1333': {
     name: 'Inefficient Regular Expression Complexity',
