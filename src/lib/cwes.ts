@@ -73,6 +73,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'An algorithm that slows down much faster than its input grows, often quadratically, so a modest input takes ages.'
   },
+  'CWE-409': {
+    name: 'Improper Handling of Highly Compressed Data (Data Amplification)',
+    kind: 'exhaustion',
+    about: 'A small compressed input expands into something huge, eating the memory or disk.'
+  },
   'CWE-488': {
     name: 'Exposure of Data Element to Wrong Session',
     kind: 'info-leak',
