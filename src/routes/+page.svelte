@@ -60,7 +60,7 @@
         </li>
       {/each}
     </ul>
-    <p><a href="/projects">Every project</a> · <a href="/cwe">Every weakness</a></p>
+    <p><a href="/projects">Every affected project</a> · <a href="/cwe">Every weakness</a></p>
   </section>
 </div>
 
@@ -108,6 +108,7 @@
 
   section {
     display: grid;
+    align-content: start;
     gap: var(--space-l);
   }
 

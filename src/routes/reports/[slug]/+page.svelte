@@ -39,6 +39,17 @@
       </a>
     </div>
     <p class="lede">{report.summary}</p>
+    <dl class="glance">
+      {#each report.packages as pkg (pkg)}
+        <div>
+          <dt>{pkg.name}</dt>
+          <dd>
+            <span class="muted">Affected</span> <code>{pkg.affected}</code>
+            <span class="muted">Patched</span> <code>{pkg.patched ?? 'not yet'}</code>
+          </dd>
+        </div>
+      {/each}
+    </dl>
     <p class="muted when">
       Published <time datetime={report.published}>{formatDate(report.published)}</time>
       · {minutes} min read
@@ -135,6 +146,33 @@
 
   .when {
     font-size: var(--text-small);
+  }
+
+  /* the sidebar's down past the report on narrow screens, so the versions come up here too */
+  .glance {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+    font-size: var(--text-small);
+
+    & div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-xs);
+    }
+
+    & dt {
+      font-weight: var(--weight-title);
+    }
+
+    & dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (width >= 64rem) {
+      display: none;
+    }
   }
 
   .layout {

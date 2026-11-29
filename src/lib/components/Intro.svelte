@@ -4,13 +4,11 @@
 
   let {
     title,
-    eyebrow,
     lede,
     login,
     children
   }: {
     title: string;
-    eyebrow?: string;
     lede?: string;
     login?: string;
     children?: Snippet;
@@ -18,7 +16,6 @@
 </script>
 
 <header>
-  {#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
   <div class="title">
     {#if login}<Avatar {login} large />{/if}
     <h1>{title}</h1>
@@ -32,12 +29,6 @@
     display: grid;
     justify-items: start;
     gap: var(--space-m);
-  }
-
-  .eyebrow {
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-weight: var(--weight-strong);
   }
 
   .title {

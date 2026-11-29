@@ -7,7 +7,7 @@
 </script>
 
 <Intro
-  title="Projects"
+  title="Affected projects"
   lede="Every open source project I've reported a published vulnerability to, A to Z."
 />
 
