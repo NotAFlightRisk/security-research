@@ -28,7 +28,12 @@ const weekly: Partial<Record<EcosystemKey, (pkg: string) => Promise<number>>> = 
   'crates-io': async (pkg) =>
     Math.round((await json(`https://crates.io/api/v1/crates/${pkg}`)).crate.recent_downloads / 13),
   pypi: async (pkg) =>
-    (await json(`https://pypistats.org/api/packages/${pkg.toLowerCase()}/recent`)).data.last_week
+    (await json(`https://pypistats.org/api/packages/${pkg.toLowerCase()}/recent`)).data.last_week,
+  hex: async (pkg) => (await json(`https://hex.pm/api/packages/${pkg}`)).downloads.week,
+  packagist: async (pkg) =>
+    Math.round(
+      ((await json(`https://packagist.org/packages/${pkg}/stats.json`)).downloads.monthly * 7) / 30
+    )
 };
 
 const lookup = memo(async (key): Promise<Downloads | undefined> => {
@@ -36,7 +41,9 @@ const lookup = memo(async (key): Promise<Downloads | undefined> => {
   const count = weekly[ecosystem];
   if (!count) return undefined;
   try {
-    return { count: await count(pkg), period: 'week' };
+    // apps listed on a registry but installed some other way come back as 0, which says nothing
+    const found = await count(pkg);
+    return found ? { count: found, period: 'week' } : undefined;
   } catch (error) {
     // a nice to have, so a registry having a moment just leaves it off
     console.warn(`No download count for ${pkg}:`, (error as Error).message);
