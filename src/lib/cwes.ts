@@ -33,6 +33,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       "A page puts someone's input into its HTML without escaping it, so their script runs in other people's browsers."
   },
+  'CWE-89': {
+    name: "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+    kind: 'sql-injection',
+    about: 'Input gets pasted into an SQL query, so it can change what the query does.'
+  },
   'CWE-174': {
     name: 'Double Decoding of the Same Data',
     kind: 'decoding',
