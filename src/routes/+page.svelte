@@ -10,9 +10,8 @@
 <section class="intro" aria-labelledby="title">
   <h1 id="title">Security research</h1>
   <p class="lede">
-    Vulnerabilities I've found in open source projects. Each one was reported privately, fixed by
-    the people who look after it, and only then made public. These are the reports as I sent them,
-    plus what happened after.
+    Vulnerabilities I've found and reported in open source projects. Each has been privately
+    reported and patched before publishing. The goal is to help make open source safer.
   </p>
 </section>
 
@@ -51,7 +50,6 @@
         </li>
       {/each}
     </ul>
-    <p><a href="/projects">Every affected project</a> · <a href="/cwe">Every weakness</a></p>
   </section>
 </div>
 
