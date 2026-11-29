@@ -22,6 +22,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       "A relative path from input, ../ and all, reaches files outside the folder it's meant to stay in."
   },
+  'CWE-59': {
+    name: "Improper Link Resolution Before File Access ('Link Following')",
+    kind: 'path-traversal',
+    about:
+      'A symlink gets followed without checking where it lands, so a file outside the allowed folder gets read or written.'
+  },
   'CWE-73': {
     name: 'External Control of File Name or Path',
     kind: 'path-traversal',
