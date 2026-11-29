@@ -93,6 +93,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'auth-bypass',
     about: 'Nothing stops someone guessing passwords or codes over and over until one works.'
   },
+  'CWE-308': {
+    name: 'Use of Single-factor Authentication',
+    kind: 'auth-bypass',
+    about: 'A password alone gets you in, even where a second factor should be needed.'
+  },
   'CWE-319': {
     name: 'Cleartext Transmission of Sensitive Information',
     kind: 'info-leak',
