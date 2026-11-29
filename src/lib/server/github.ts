@@ -11,17 +11,39 @@ export function memo<T>(fetcher: (key: string) => Promise<T>) {
   };
 }
 
+// GitHub turns away a big burst, so a few go at once and the rest queue
+const most = 8;
+let running = 0;
+const queue: (() => void)[] = [];
+
+async function take() {
+  if (running < most) running++;
+  else await new Promise<void>((resolve) => queue.push(resolve));
+}
+
+// hands the slot straight to the next in line
+function give() {
+  const next = queue.shift();
+  if (next) next();
+  else running--;
+}
+
 // a failed fetch fails the build, so the live site keeps yesterday's numbers rather than none
 async function ask(url: string) {
-  const response = await fetch(url, {
-    headers: {
-      accept: 'application/vnd.github+json',
-      ...(token && url.startsWith('https://api.') && { authorization: `Bearer ${token}` })
-    },
-    signal: AbortSignal.timeout(15_000)
-  });
-  if (!response.ok) throw new Error(`GitHub said ${response.status} for ${url}`);
-  return response;
+  await take();
+  try {
+    const response = await fetch(url, {
+      headers: {
+        accept: 'application/vnd.github+json',
+        ...(token && url.startsWith('https://api.') && { authorization: `Bearer ${token}` })
+      },
+      signal: AbortSignal.timeout(15_000)
+    });
+    if (!response.ok) throw new Error(`GitHub said ${response.status} for ${url}`);
+    return response;
+  } finally {
+    give();
+  }
 }
 
 type Repo = {
