@@ -182,6 +182,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'access-control',
     about: "A link using the app's own URL scheme can make it act without checking who sent it."
   },
+  'CWE-1236': {
+    name: 'Improper Neutralization of Formula Elements in a CSV File',
+    kind: 'command-injection',
+    about: 'A cell starting with = gets written as it is, so the spreadsheet runs it as a formula.'
+  },
   'CWE-1321': {
     name: "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')",
     kind: 'prototype-pollution',
