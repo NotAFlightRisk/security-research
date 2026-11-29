@@ -15,8 +15,8 @@ const magnitude = (count?: number) => (count ? Math.floor(Math.log10(count)) : -
 const factors: ((report: Signals) => number)[] = [
   ({ cve }) => (cve ? 1 : 0),
   ({ downloads }) => magnitude(downloads),
-  ({ stars }) => magnitude(stars),
   (report) => severity[report.severity],
+  ({ stars }) => magnitude(stars),
   ({ published }) => Date.parse(published)
 ];
 

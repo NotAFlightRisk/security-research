@@ -20,16 +20,16 @@ describe('byRelevance', () => {
     ).toEqual(['cve', 'popular']);
   });
 
-  it('goes by downloads, then stars, then severity, then newest', () => {
+  it('goes by downloads, then severity, then stars, then newest', () => {
     expect(
       names([
         report('newest', { published: '2026-11-01' }),
+        report('starred', { stars: 5000 }),
         report('high', { severity: 'high' }),
         report('critical', { severity: 'critical' }),
-        report('starred', { stars: 5000 }),
         report('downloaded', { downloads: 10 })
       ])
-    ).toEqual(['downloaded', 'starred', 'critical', 'high', 'newest']);
+    ).toEqual(['downloaded', 'critical', 'high', 'starred', 'newest']);
   });
 
   it('compares downloads and stars by order of magnitude, so the next factor can decide', () => {
