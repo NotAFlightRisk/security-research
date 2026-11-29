@@ -153,6 +153,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'info-leak',
     about: 'Secrets get written to logs, where more people can read them than should.'
   },
+  'CWE-611': {
+    name: 'Improper Restriction of XML External Entity Reference',
+    kind: 'info-leak',
+    about:
+      'An XML parser follows external entities, so a document can pull in local files or internal URLs.'
+  },
   'CWE-639': {
     name: 'Authorization Bypass Through User-Controlled Key',
     kind: 'access-control',
