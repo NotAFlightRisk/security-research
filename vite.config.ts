@@ -1,6 +1,7 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { FileSystemIconLoader } from 'unplugin-icons/loaders';
 import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vitest/config';
 
@@ -53,7 +54,10 @@ export default defineConfig({
         }
       }
     }),
-    Icons({ compiler: 'svelte' }),
+    Icons({
+      compiler: 'svelte',
+      customCollections: { ecosystems: FileSystemIconLoader('./src/lib/icons/ecosystems') }
+    }),
     uploadMaps &&
       sentryVitePlugin({
         telemetry: false,

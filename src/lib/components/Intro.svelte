@@ -6,11 +6,13 @@
     title,
     lede,
     login,
+    icon,
     children
   }: {
     title: string;
     lede?: string;
     login?: string;
+    icon?: Snippet;
     children?: Snippet;
   } = $props();
 </script>
@@ -18,6 +20,7 @@
 <header>
   <div class="title">
     {#if login}<Avatar {login} large />{/if}
+    {@render icon?.()}
     <h1>{title}</h1>
   </div>
   {#if lede}<p class="lede">{lede}</p>{/if}

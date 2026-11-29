@@ -72,7 +72,7 @@
     row-gap: var(--space-3xs);
     line-height: var(--leading-tight);
 
-    & > :global(.kind) {
+    & > :global(.icon) {
       grid-row: span 2;
       align-self: center;
     }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EcosystemIcon from '#lib/components/EcosystemIcon.svelte';
   import KindIcon from '#lib/components/KindIcon.svelte';
   import ReportList from '#lib/components/ReportList.svelte';
   import { ecosystemPath, plural } from '#lib/site.ts';
@@ -52,6 +53,7 @@
       {#each data.ecosystems as ecosystem (ecosystem)}
         <li>
           <a class="panel" href={ecosystemPath(ecosystem.key)}>
+            <EcosystemIcon ecosystem={ecosystem.key} tile />
             <span>
               <strong>{ecosystem.name}</strong>
               <small class="muted">{plural(ecosystem.count, 'report')}</small>
@@ -158,9 +160,5 @@
     & small {
       font-size: var(--text-small);
     }
-  }
-
-  .browse section:last-child a.panel {
-    padding-left: var(--space-m);
   }
 </style>

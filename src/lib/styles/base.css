@@ -157,6 +157,25 @@ pre {
     0 0 0 1px var(--border);
 }
 
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  & svg {
+    width: var(--icon);
+    height: var(--icon);
+  }
+}
+
+.tile {
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .muted {
   color: var(--text-muted);
 }
