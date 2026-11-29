@@ -182,6 +182,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Recursion with no depth limit, so deeply nested input runs out the stack and crashes the process.'
   },
+  'CWE-693': {
+    name: 'Protection Mechanism Failure',
+    kind: 'filter-bypass',
+    about:
+      "A safeguard that's meant to stop an attack is missing, switched off or easy to get round."
+  },
   'CWE-757': {
     name: "Selection of Less-Secure Algorithm During Negotiation ('Algorithm Downgrade')",
     kind: 'tls',
