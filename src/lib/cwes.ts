@@ -193,6 +193,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'auth-bypass',
     about: 'Passwords that are easy to guess get accepted.'
   },
+  'CWE-524': {
+    name: 'Use of Cache Containing Sensitive Information',
+    kind: 'info-leak',
+    about: 'Private data sits in a cache that other users can read from.'
+  },
   'CWE-532': {
     name: 'Insertion of Sensitive Information into Log File',
     kind: 'info-leak',
