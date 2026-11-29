@@ -105,6 +105,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'info-leak',
     about: "Data meant for one session or user turns up in someone else's."
   },
+  'CWE-532': {
+    name: 'Insertion of Sensitive Information into Log File',
+    kind: 'info-leak',
+    about: 'Secrets get written to logs, where more people can read them than should.'
+  },
   'CWE-639': {
     name: 'Authorization Bypass Through User-Controlled Key',
     kind: 'access-control',
