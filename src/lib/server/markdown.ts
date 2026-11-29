@@ -1,0 +1,51 @@
+import rehypeShiki from '@shikijs/rehype';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import rehypeSlug from 'rehype-slug';
+import rehypeStringify from 'rehype-stringify';
+import remarkGfm from 'remark-gfm';
+import remarkParse from 'remark-parse';
+import remarkRehype from 'remark-rehype';
+import { createCssVariablesTheme } from 'shiki';
+import { unified } from 'unified';
+
+type Node = { type: string; depth?: number; children?: Node[] };
+
+const walk = (node: Node, visit: (node: Node) => void) => {
+  visit(node);
+  node.children?.forEach((child) => walk(child, visit));
+};
+
+// reports quote payloads, so stray HTML is shown as text and never rendered
+const htmlAsText = () => (tree: Node) =>
+  walk(tree, (node) => {
+    if (node.type === 'html') node.type = 'text';
+  });
+
+// the page has its own h1, so the report's top headings become h2s
+const demoteHeadings = () => (tree: Node) => {
+  const depths: number[] = [];
+  walk(tree, (node) => node.type === 'heading' && depths.push(node.depth!));
+  if (!depths.length) return;
+  const shift = 2 - Math.min(...depths);
+  walk(tree, (node) => {
+    if (node.type === 'heading') node.depth = Math.min(node.depth! + shift, 6);
+  });
+};
+
+const theme = createCssVariablesTheme({ name: 'tokens', variablePrefix: '--code-' });
+
+export async function render(markdown: string) {
+  const file = await unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(htmlAsText)
+    .use(demoteHeadings)
+    .use(remarkRehype)
+    .use(rehypeSlug)
+    .use(rehypeAutolinkHeadings, { behavior: 'wrap' })
+    .use(rehypeShiki, { theme, fallbackLanguage: 'text', defaultLanguage: 'text', lazy: true })
+    .use(rehypeStringify)
+    .process(markdown);
+
+  return String(file);
+}
