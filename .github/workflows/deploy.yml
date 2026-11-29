@@ -1,0 +1,79 @@
+name: 🚀 Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/*.md'
+      - '.github/ISSUE_TEMPLATE/**'
+  # daily, so the stars and download counts catch up
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: 🚀 Build and deploy
+    if: github.repository_owner == 'NotAFlightRisk'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://security.peng.ly
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLIC_PLAUSIBLE_SCRIPT: ${{ vars.PUBLIC_PLAUSIBLE_SCRIPT }}
+          PUBLIC_SENTRY_DSN: ${{ vars.PUBLIC_SENTRY_DSN }}
+          SENTRY_URL: ${{ vars.SENTRY_URL }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+      - name: Describe the Worker
+        run: |
+          cat > "$RUNNER_TEMP/wrangler.json" <<JSON
+          {
+            "name": "security-research",
+            "compatibility_date": "2026-10-01",
+            "assets": { "directory": "$PWD/build", "not_found_handling": "404-page" },
+            "routes": [{ "pattern": "security.peng.ly", "custom_domain": true }]
+          }
+          JSON
+
+      - name: Push it to Cloudflare
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config ${{ runner.temp }}/wrangler.json
+
+      - name: Check the site picked it up
+        run: |
+          site=$(node -p "require('./package.json').homepage")
+          want=$(cat build/_app/version.json)
+          for i in $(seq 1 10); do
+            if [ "$(curl -fsS "$site/_app/version.json?$i")" = "$want" ]; then
+              echo "✅ [$site]($site) is serving \`$want\`" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "❌ [$site]($site) is still on an older build" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
