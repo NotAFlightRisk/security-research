@@ -85,6 +85,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A blocklist that forgets some of the bad inputs, so the ones it forgot get straight through.'
   },
+  'CWE-190': {
+    name: 'Integer Overflow or Wraparound',
+    kind: 'crash',
+    about:
+      'A number grows past what its type can hold and wraps round, so a size or count comes out wrong.'
+  },
   'CWE-200': {
     name: 'Exposure of Sensitive Information to an Unauthorized Actor',
     kind: 'info-leak',
