@@ -56,6 +56,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A blocklist that forgets some of the bad inputs, so the ones it forgot get straight through.'
   },
+  'CWE-200': {
+    name: 'Exposure of Sensitive Information to an Unauthorized Actor',
+    kind: 'info-leak',
+    about: 'Private data gets shown to someone who was never meant to see it.'
+  },
   'CWE-248': {
     name: 'Uncaught Exception',
     kind: 'crash',
