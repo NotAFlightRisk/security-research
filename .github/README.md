@@ -5,10 +5,6 @@
 <b>🌐 <a href="https://security.peng.ly/">security.peng.ly</a></b><br />
 </p>
 
-<p align="center">
-<a href="https://security.peng.ly/"><img src="https://security.peng.ly/og.png" width="800" alt="The security research site's share card, a yellow card reading Security research" /></a>
-</p>
-
 ## About
 
 Each report gets a page with the write-up as I sent it to the maintainers, and a sidebar with the CVE and GHSA, the CWEs, CVSS, affected and patched versions, the fix, everyone credited, a timeline and stats on the project. There are also pages per CWE, project and ecosystem, an RSS feed, and a share card drawn for every report.
