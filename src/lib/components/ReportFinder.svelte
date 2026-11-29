@@ -15,8 +15,7 @@
 
   let { reports }: { reports: Listing[] } = $props();
 
-  // a fresh load has to match the prerendered list first, but coming back to the page can start
-  // filtered, so the scroll lands back where it was
+  // fresh loads match the prerendered list, coming back starts filtered to keep the scroll
   const initial = fromParams(navigating.to?.url.searchParams ?? new URLSearchParams());
   let query = $state(initial);
   let open = $state(toParams(initial).size > 0);
@@ -40,9 +39,9 @@
   function remember() {
     clearTimeout(pending);
     pending = setTimeout(() => {
-      const url = new URL(page.url.href);
+      const url = new URL(location.href);
       url.search = toParams(query).toString();
-      if (url.href !== page.url.href) goto(url, { shallow: true, replace: true });
+      if (url.href !== location.href) goto(url, { shallow: true, replace: true });
     }, 300);
   }
 
