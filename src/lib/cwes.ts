@@ -38,6 +38,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'sql-injection',
     about: 'Input gets pasted into an SQL query, so it can change what the query does.'
   },
+  'CWE-116': {
+    name: 'Improper Encoding or Escaping of Output',
+    kind: 'xss',
+    about:
+      'Output gets built without escaping what came in, so input can break out and be read as markup or code.'
+  },
   'CWE-174': {
     name: 'Double Decoding of the Same Data',
     kind: 'decoding',
