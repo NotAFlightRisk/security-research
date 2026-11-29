@@ -1,5 +1,5 @@
 import { byEcosystem, byKind, byProject } from '#lib/server/catalogue.ts';
-import { downloads } from '#lib/server/downloads.ts';
+import { weeklyDownloads } from '#lib/server/downloads.ts';
 import { repoStats } from '#lib/server/github.ts';
 import { reports } from '#lib/server/reports.ts';
 import { daysToFix, ecosystemPath, reportPath, site } from '#lib/site.ts';
@@ -11,19 +11,20 @@ export async function load() {
   const [kinds, ecosystems, projects] = await Promise.all([byKind(), byEcosystem(), byProject()]);
   const repos = await Promise.all(projects.map(({ repo }) => repoStats(repo)));
 
-  // the package each report's page already looked up, one at a time so no registry gets a burst
-  const wanted = new Map(
-    all.map(({ slug, ecosystem, packages: [first] }) => [
-      `${ecosystem} ${first.name}`,
-      { slug, ecosystem, name: first.name }
-    ])
-  );
-  const popular = [];
-  for (const { slug, ecosystem, name } of wanted.values()) {
-    const found = await downloads(ecosystem, name);
-    if (found?.period === 'week')
-      popular.push({ name, count: found.count, href: reportPath(slug) });
-  }
+  // each package once, the same one its report's page already looked up
+  const packages = [
+    ...new Map(
+      all.map(({ slug, ecosystem, packages: [first] }) => [
+        `${ecosystem} ${first.name}`,
+        { slug, ecosystem, name: first.name }
+      ])
+    ).values()
+  ];
+  const weekly = await weeklyDownloads(packages);
+  const popular = packages.flatMap(({ slug, name }, i) => {
+    const count = weekly[i];
+    return count === undefined ? [] : [{ name, count, href: reportPath(slug) }];
+  });
 
   const fixes = all.map(({ timeline }) => daysToFix(timeline)).filter((days) => days !== undefined);
   const vectors = all.flatMap(({ cvss }) => (cvss ? [cvss] : []));
