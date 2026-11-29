@@ -3,16 +3,7 @@
   import { ecosystems } from '#lib/ecosystems.ts';
   import { kinds } from '#lib/kinds.ts';
   import { fixLabel, links } from '#lib/links.ts';
-  import {
-    advisoryUrl,
-    cveUrl,
-    cwePath,
-    daysToFix,
-    ecosystemPath,
-    formatCount,
-    github,
-    plural
-  } from '#lib/site.ts';
+  import { advisoryUrl, cveUrl, cwePath, ecosystemPath, formatCount, github } from '#lib/site.ts';
   import type { Downloads, RepoStats, Report } from '#lib/types.ts';
   import External from '~icons/tabler/arrow-up-right';
   import Bug from '~icons/tabler/bug';
@@ -43,7 +34,6 @@
 
   const ecosystem = $derived(ecosystems[report.ecosystem]);
   const extras = $derived(links(report));
-  const fixDays = $derived(daysToFix(report.timeline));
   const packages = $derived([...Map.groupBy(report.packages, ({ name }) => name)]);
 </script>
 
@@ -138,13 +128,6 @@
 
   <section aria-labelledby="facts-timeline">
     <h2 id="facts-timeline"><Clock aria-hidden="true" /> Timeline</h2>
-    {#if fixDays !== undefined}
-      <p class="fixed">
-        {fixDays === 0
-          ? 'Fixed the day I reported it'
-          : `Fixed ${plural(fixDays, 'day')} after I reported it`}
-      </p>
-    {/if}
     <Timeline moments={report.timeline} />
   </section>
 
@@ -343,14 +326,5 @@
   .button {
     justify-self: start;
     overflow-wrap: anywhere;
-  }
-
-  .fixed {
-    justify-self: start;
-    padding: var(--space-2xs) var(--space-xs);
-    border-radius: var(--radius);
-    background: var(--accent);
-    color: var(--on-accent);
-    font-weight: var(--weight-strong);
   }
 </style>

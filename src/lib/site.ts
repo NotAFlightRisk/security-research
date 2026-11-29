@@ -7,7 +7,6 @@ export const site = {
   owner: 'NotAFlightRisk',
   author: { name: 'Iain', url: 'https://peng.ly/about' },
   home: { name: 'Peng.ly', url: 'https://peng.ly' },
-  projects: 'https://peng.ly/projects',
   portfolio: 'https://portfolio.peng.ly',
   blog: 'https://blog.peng.ly',
   github: 'https://github.com/NotAFlightRisk',
