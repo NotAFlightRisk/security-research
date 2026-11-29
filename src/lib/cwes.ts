@@ -61,6 +61,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       "A line break in input starts a new line where it shouldn't, so it can add headers or entries of its own."
   },
+  'CWE-94': {
+    name: "Improper Control of Generation of Code ('Code Injection')",
+    kind: 'command-injection',
+    about: 'Input becomes part of code that then runs, so it can run anything.'
+  },
   'CWE-116': {
     name: 'Improper Encoding or Escaping of Output',
     kind: 'xss',
