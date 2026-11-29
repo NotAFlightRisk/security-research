@@ -10,6 +10,17 @@ export const cwes: Record<string, Cwe> = {
     about:
       "Input gets used without checking it's the shape it should be, so odd values reach code that never expected them."
   },
+  'CWE-77': {
+    name: "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
+    kind: 'command-injection',
+    about:
+      'Input gets built into a command without escaping, so it can add instructions of its own.'
+  },
+  'CWE-78': {
+    name: "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+    kind: 'command-injection',
+    about: 'Input ends up in a shell command, so it can tack on whatever commands it likes.'
+  },
   'CWE-79': {
     name: "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
     kind: 'xss',
