@@ -22,6 +22,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       "A relative path from input, ../ and all, reaches files outside the folder it's meant to stay in."
   },
+  'CWE-73': {
+    name: 'External Control of File Name or Path',
+    kind: 'path-traversal',
+    about: "Input decides which file gets opened or written, so it can pick one it shouldn't."
+  },
   'CWE-77': {
     name: "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
     kind: 'command-injection',
