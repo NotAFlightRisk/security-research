@@ -82,7 +82,6 @@
   --bar-height: 4rem;
   --bar-shadow: 0 4px 2px var(--shadow);
   --panel-shadow: 1px 2px var(--shadow-soft);
-  --lift-shadow: 0 0.75rem 1.5rem -0.75rem var(--shadow);
   --button-shadow: inset 0 -3px 0 var(--button-press);
   --button-shadow-pressed: inset 0 -6px 0 var(--button-press);
   --target: 2.75rem;
@@ -105,7 +104,6 @@
   --quick: 0.15s;
   --settle: 0.3s;
   --peek: 0.8s;
-  --hover-lift: -0.125rem;
   --blink-every: 7s;
 }
 
