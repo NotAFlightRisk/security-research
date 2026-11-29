@@ -144,6 +144,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A certificate gets trusted without the checks it needs, so a man in the middle can pass as the real server.'
   },
+  'CWE-299': {
+    name: 'Improper Check for Certificate Revocation',
+    kind: 'signature',
+    about:
+      "A revoked key or certificate still gets trusted, because the revocation isn't checked properly."
+  },
   'CWE-306': {
     name: 'Missing Authentication for Critical Functionality',
     kind: 'auth-bypass',
