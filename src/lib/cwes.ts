@@ -82,6 +82,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'auth-bypass',
     about: 'Nothing stops someone guessing passwords or codes over and over until one works.'
   },
+  'CWE-319': {
+    name: 'Cleartext Transmission of Sensitive Information',
+    kind: 'info-leak',
+    about:
+      'Secrets go over the network unencrypted, so anyone watching the connection can read them.'
+  },
   'CWE-346': {
     name: 'Origin Validation Error',
     kind: 'csrf',
@@ -153,6 +159,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'recursion',
     about:
       'Recursion with no depth limit, so deeply nested input runs out the stack and crashes the process.'
+  },
+  'CWE-757': {
+    name: "Selection of Less-Secure Algorithm During Negotiation ('Algorithm Downgrade')",
+    kind: 'tls',
+    about:
+      'The two ends settle on a weaker option than both support, so an attacker in the middle can push them down to one they can break.'
   },
   'CWE-770': {
     name: 'Allocation of Resources Without Limits or Throttling',
