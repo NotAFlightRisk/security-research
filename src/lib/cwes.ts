@@ -144,6 +144,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Secrets go over the network unencrypted, so anyone watching the connection can read them.'
   },
+  'CWE-345': {
+    name: 'Insufficient Verification of Data Authenticity',
+    kind: 'signature',
+    about: 'Data gets trusted without checking it really came from where it says.'
+  },
   'CWE-346': {
     name: 'Origin Validation Error',
     kind: 'csrf',
