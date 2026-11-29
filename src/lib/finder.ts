@@ -115,7 +115,7 @@ const tally = (keys: string[]) =>
     new Map<string, number>()
   );
 
-/** A facet's keys that any report has (or that are picked, so they can be unpicked), with live counts */
+/** The keys any report has, plus any picked (so they can be dropped), with live counts */
 function options(key: FacetKey, all: Card[], found: Card[], query: Query): Option[] {
   const spec: Facet = facets[key];
   const picked: string[] = query[key];

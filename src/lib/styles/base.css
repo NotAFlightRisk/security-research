@@ -116,7 +116,7 @@ pre {
     transition-duration: 0s;
   }
 
-  &:disabled {
+  &:is(:disabled, :has(> input:disabled)) {
     opacity: 0.5;
     cursor: default;
     box-shadow: none;

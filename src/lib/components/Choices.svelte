@@ -74,12 +74,6 @@
       outline-offset: var(--outline-offset);
     }
 
-    &:has(:disabled) {
-      opacity: 0.5;
-      cursor: default;
-      box-shadow: none;
-    }
-
     & :global(.icon svg) {
       width: var(--icon-small);
       height: var(--icon-small);
