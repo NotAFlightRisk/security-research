@@ -118,6 +118,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Nothing caps how much one request can make the server set aside, so a few can take it all.'
   },
+  'CWE-789': {
+    name: 'Memory Allocation with Excessive Size Value',
+    kind: 'exhaustion',
+    about:
+      'A size read from the input decides how much memory to grab, so one big number takes the lot.'
+  },
   'CWE-863': {
     name: 'Incorrect Authorization',
     kind: 'access-control',
