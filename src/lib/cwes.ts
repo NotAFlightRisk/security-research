@@ -292,6 +292,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'There is a permission check, but it checks the wrong thing, so the wrong people get through.'
   },
+  'CWE-915': {
+    name: 'Improperly Controlled Modification of Dynamically-Determined Object Attributes',
+    kind: 'access-control',
+    about: 'A request can set fields it was never meant to, like an owner id or a role.'
+  },
   'CWE-918': {
     name: 'Server-Side Request Forgery (SSRF)',
     kind: 'ssrf',
