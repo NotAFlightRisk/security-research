@@ -17,7 +17,7 @@
     justify-self: start;
     gap: var(--space-2xs);
     padding: var(--space-3xs) var(--space-xs);
-    border-radius: var(--radius-round);
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--chip) var(--chip-tint), transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip) 35%, transparent);
     color: var(--chip);
