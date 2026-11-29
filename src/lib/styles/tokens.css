@@ -42,7 +42,7 @@
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --text-base: clamp(1.0625rem, 0.875rem + 0.3125vw, 1.1875rem);
   --text-small: calc(var(--text-base) * 7 / 9);
-  --text-tiny: calc(var(--text-base) * 2 / 3);
+  --text-tiny: max(0.8125rem, calc(var(--text-base) * 0.72));
   --text-large: calc(var(--text-base) * 10 / 9);
   --text-h3: clamp(1.25rem, 3vw, 1.5rem);
   --text-h2: clamp(1.75rem, 5vw, 2.5rem);

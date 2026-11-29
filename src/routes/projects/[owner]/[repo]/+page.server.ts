@@ -26,7 +26,7 @@ export async function load({ params }) {
     },
     crumbs: [
       { name: 'Security', href: '/' },
-      { name: 'Projects', href: '/projects' },
+      { name: 'Affected projects', href: '/projects' },
       { name: project.repo, href: projectPath(project.repo) }
     ]
   };

@@ -48,8 +48,8 @@
 </script>
 
 <aside class="panel" aria-label="Key facts">
-  <section aria-labelledby="ids">
-    <h2 id="ids"><Id aria-hidden="true" /> Identifiers</h2>
+  <section aria-labelledby="facts-ids">
+    <h2 id="facts-ids"><Id aria-hidden="true" /> Identifiers</h2>
     <dl class="ids">
       {#if report.cve}
         <dt>CVE</dt>
@@ -64,8 +64,8 @@
     </dl>
   </section>
 
-  <section aria-labelledby="weakness">
-    <h2 id="weakness"><Bug aria-hidden="true" /> Weakness</h2>
+  <section aria-labelledby="facts-weakness">
+    <h2 id="facts-weakness"><Bug aria-hidden="true" /> Weakness</h2>
     <p class="kind">
       <KindIcon kind={report.kind} tile />
       <span>
@@ -82,16 +82,16 @@
     </ul>
   </section>
 
-  <section aria-labelledby="severity">
-    <h2 id="severity"><Gauge aria-hidden="true" /> Severity</h2>
+  <section aria-labelledby="facts-severity">
+    <h2 id="facts-severity"><Gauge aria-hidden="true" /> Severity</h2>
     <Severity severity={report.severity} score={report.score} />
     {#if report.cvss}
       <Cvss vector={report.cvss} />
     {/if}
   </section>
 
-  <section aria-labelledby="affected">
-    <h2 id="affected"><Box aria-hidden="true" /> Affected</h2>
+  <section aria-labelledby="facts-affected">
+    <h2 id="facts-affected"><Box aria-hidden="true" /> Affected</h2>
     {#each packages as [name, ranges] (name)}
       <table>
         <caption>{name}</caption>
@@ -116,13 +116,13 @@
   </section>
 
   {#if report.fixes.length}
-    <section aria-labelledby="fixed">
-      <h2 id="fixed"><Merge aria-hidden="true" /> Fixed in</h2>
+    <section aria-labelledby="facts-fixed">
+      <h2 id="facts-fixed"><Merge aria-hidden="true" /> Fixed in</h2>
       <ul class="links">
         {#each report.fixes as url (url)}
           <li>
             <a href={url} target="_blank" rel="noopener">
-              {fixLabel(url)}
+              <span>{fixLabel(url)}</span>
               <External aria-hidden="true" />
             </a>
           </li>
@@ -131,13 +131,13 @@
     </section>
   {/if}
 
-  <section aria-labelledby="credits">
-    <h2 id="credits"><Users aria-hidden="true" /> Credits</h2>
+  <section aria-labelledby="facts-credits">
+    <h2 id="facts-credits"><Users aria-hidden="true" /> Credits</h2>
     <Credits credits={report.credits} />
   </section>
 
-  <section aria-labelledby="timeline">
-    <h2 id="timeline"><Clock aria-hidden="true" /> Timeline</h2>
+  <section aria-labelledby="facts-timeline">
+    <h2 id="facts-timeline"><Clock aria-hidden="true" /> Timeline</h2>
     {#if fixDays !== undefined}
       <p class="fixed">
         {fixDays === 0
@@ -148,19 +148,22 @@
     <Timeline moments={report.timeline} />
   </section>
 
-  <section aria-labelledby="links">
-    <h2 id="links"><Link aria-hidden="true" /> Links</h2>
+  <section aria-labelledby="facts-links">
+    <h2 id="facts-links"><Link aria-hidden="true" /> Links</h2>
     <ul class="links">
       {#each extras as { label, url } (url)}
         <li>
-          <a href={url} target="_blank" rel="noopener">{label} <External aria-hidden="true" /></a>
+          <a href={url} target="_blank" rel="noopener">
+            <span>{label}</span>
+            <External aria-hidden="true" />
+          </a>
         </li>
       {/each}
     </ul>
   </section>
 
-  <section aria-labelledby="source">
-    <h2 id="source"><Github aria-hidden="true" /> Source repo</h2>
+  <section aria-labelledby="facts-source">
+    <h2 id="facts-source"><Github aria-hidden="true" /> Source repo</h2>
     {#if stats.description}
       <p class="muted">{stats.description}</p>
     {/if}
@@ -247,6 +250,10 @@
       display: grid;
       line-height: var(--leading-tight);
     }
+
+    & small {
+      font-size: var(--text-small);
+    }
   }
 
   .cwes {
@@ -295,6 +302,16 @@
   .links {
     display: grid;
     gap: var(--space-2xs);
+
+    & a {
+      text-decoration: none;
+    }
+
+    & span {
+      text-decoration: underline;
+      text-decoration-thickness: var(--underline);
+      text-underline-offset: var(--underline-offset);
+    }
 
     & :global(svg) {
       display: inline;

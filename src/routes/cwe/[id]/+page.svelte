@@ -10,7 +10,7 @@
   const cwe = $derived(data.cwe);
 </script>
 
-<Intro eyebrow={cwe.id} title={cwe.name} lede={cwe.about}>
+<Intro title="{cwe.id}: {cwe.name}" lede={cwe.about}>
   <p class="links">
     <a class="type" href="/cwe#{data.kind.key}">
       <KindIcon kind={data.kind.key} tile />

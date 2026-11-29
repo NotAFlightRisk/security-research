@@ -6,7 +6,7 @@
   const year = new Date().getFullYear();
   const browse = [
     { label: 'Weaknesses', href: '/cwe' },
-    { label: 'Projects', href: '/projects' },
+    { label: 'Affected projects', href: '/projects' },
     { label: 'Ecosystems', href: '/ecosystems' },
     { label: 'API', href: '/api' }
   ];
