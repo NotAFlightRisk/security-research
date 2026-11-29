@@ -178,6 +178,7 @@
     align-content: start;
     padding-inline: var(--space-l);
     font-size: var(--text-small);
+    overflow-wrap: anywhere;
   }
 
   section {

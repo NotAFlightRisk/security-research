@@ -190,6 +190,7 @@
     gap: var(--space-m);
     max-width: var(--measure);
     min-width: 0;
+    overflow-wrap: anywhere;
 
     & :global {
       h2,
@@ -230,6 +231,10 @@
         display: grid;
         gap: var(--space-2xs);
         padding-left: var(--space-l);
+
+        > li {
+          min-width: 0;
+        }
       }
 
       ul {
