@@ -71,6 +71,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'auth-bypass',
     about: 'Something important works without any login at all.'
   },
+  'CWE-307': {
+    name: 'Improper Restriction of Excessive Authentication Attempts',
+    kind: 'auth-bypass',
+    about: 'Nothing stops someone guessing passwords or codes over and over until one works.'
+  },
   'CWE-346': {
     name: 'Origin Validation Error',
     kind: 'csrf',
@@ -120,6 +125,11 @@ export const cwes: Record<string, Cwe> = {
     name: 'Deserialization of Untrusted Data',
     kind: 'deserialization',
     about: 'Data from outside gets turned back into objects, and the objects get to run code.'
+  },
+  'CWE-521': {
+    name: 'Weak Password Requirements',
+    kind: 'auth-bypass',
+    about: 'Passwords that are easy to guess get accepted.'
   },
   'CWE-532': {
     name: 'Insertion of Sensitive Information into Log File',
