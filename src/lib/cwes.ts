@@ -50,6 +50,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       "A page puts someone's input into its HTML without escaping it, so their script runs in other people's browsers."
   },
+  'CWE-80': {
+    name: 'Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)',
+    kind: 'xss',
+    about: "Script tags in input reach the page as they are, so they run in the reader's browser."
+  },
   'CWE-89': {
     name: "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
     kind: 'sql-injection',
