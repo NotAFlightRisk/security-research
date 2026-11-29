@@ -60,6 +60,11 @@ export const ecosystems = {
     name: 'Android',
     about: 'Android apps, installed from an app store rather than a package registry.'
   },
+  apps: {
+    name: 'Apps',
+    about:
+      'Phone and desktop apps, installed from an app store or a download rather than a registry.'
+  },
   'self-hosted': {
     name: 'Self-hosted',
     about: 'Apps people run on their own servers, usually from a Docker image or a release.'

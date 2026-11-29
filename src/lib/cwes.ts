@@ -39,6 +39,17 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A certificate gets trusted without the checks it needs, so a man in the middle can pass as the real server.'
   },
+  'CWE-346': {
+    name: 'Origin Validation Error',
+    kind: 'csrf',
+    about:
+      "The app doesn't check where a request came from, so another site or client can send one as you."
+  },
+  'CWE-384': {
+    name: 'Session Fixation',
+    kind: 'auth-bypass',
+    about: 'An attacker picks your session id before you log in, then uses it once you have.'
+  },
   'CWE-400': {
     name: 'Uncontrolled Resource Consumption',
     kind: 'exhaustion',
