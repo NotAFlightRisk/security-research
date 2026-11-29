@@ -33,6 +33,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'crash',
     about: 'An error nothing catches takes the whole process down.'
   },
+  'CWE-287': {
+    name: 'Improper Authentication',
+    kind: 'auth-bypass',
+    about: "The app doesn't properly prove who someone is, so they can pass as someone else."
+  },
   'CWE-295': {
     name: 'Improper Certificate Validation',
     kind: 'tls',
@@ -44,6 +49,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'csrf',
     about:
       "The app doesn't check where a request came from, so another site or client can send one as you."
+  },
+  'CWE-347': {
+    name: 'Improper Verification of Cryptographic Signature',
+    kind: 'signature',
+    about:
+      'A signature gets accepted without being checked properly, so forged data passes as genuine.'
   },
   'CWE-384': {
     name: 'Session Fixation',
