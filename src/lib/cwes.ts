@@ -73,6 +73,17 @@ export const cwes: Record<string, Cwe> = {
     about:
       'An algorithm that slows down much faster than its input grows, often quadratically, so a modest input takes ages.'
   },
+  'CWE-488': {
+    name: 'Exposure of Data Element to Wrong Session',
+    kind: 'info-leak',
+    about: "Data meant for one session or user turns up in someone else's."
+  },
+  'CWE-639': {
+    name: 'Authorization Bypass Through User-Controlled Key',
+    kind: 'access-control',
+    about:
+      "Change an id in a request and you get someone else's data, because nothing checks it's yours."
+  },
   'CWE-674': {
     name: 'Uncontrolled Recursion',
     kind: 'recursion',
@@ -84,6 +95,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'exhaustion',
     about:
       'Nothing caps how much one request can make the server set aside, so a few can take it all.'
+  },
+  'CWE-863': {
+    name: 'Incorrect Authorization',
+    kind: 'access-control',
+    about:
+      'There is a permission check, but it checks the wrong thing, so the wrong people get through.'
   },
   'CWE-918': {
     name: 'Server-Side Request Forgery (SSRF)',
