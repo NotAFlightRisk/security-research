@@ -82,8 +82,15 @@ function titleSize(title: string) {
   return 66;
 }
 
-/** A report's share card: what broke, where, and how bad */
-export async function reportCard(report: Omit<Report, 'markdown'>) {
+const cards = new Map<string, Promise<Buffer>>();
+
+/** A report's share card: what broke, where, and how bad. Drawn once, as the feed wants its size */
+export function reportCard(report: Report) {
+  if (!cards.has(report.slug)) cards.set(report.slug, drawReport(report));
+  return cards.get(report.slug)!;
+}
+
+async function drawReport(report: Report) {
   const owner = report.repo.split('/')[0];
   const face = await sharp(await avatar(owner))
     .resize(144, 144)

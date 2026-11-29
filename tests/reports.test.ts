@@ -47,8 +47,29 @@ describe('problems', () => {
       `ghsa "GHSA-0000-0000-0000" isn't one`,
       "CWE-99999 isn't in src/lib/cwes.ts",
       "quote thing's patched version",
-      `timeline date "14/08/2026" isn't YYYY-MM-DD`,
+      `timeline date "14/08/2026" isn't a real YYYY-MM-DD that's been`,
       'needs a published date'
+    ]);
+  });
+
+  it('turns away days that never happened or have yet to', () => {
+    const found = problems({
+      ...good,
+      timeline: [
+        { date: '2026-02-30', event: 'reported' },
+        { date: '2999-01-01', event: 'published' }
+      ]
+    });
+    expect(found).toEqual([
+      `timeline date "2026-02-30" isn't a real YYYY-MM-DD that's been`,
+      `timeline date "2999-01-01" isn't a real YYYY-MM-DD that's been`
+    ]);
+  });
+
+  it('says so when a list is written as a single value', () => {
+    expect(problems({ ...good, cwes: 'CWE-79' as unknown as string[] })).toEqual([
+      'cwes should be a list',
+      'needs at least one CWE'
     ]);
   });
 
