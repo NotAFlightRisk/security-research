@@ -132,6 +132,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'auth-bypass',
     about: 'A password alone gets you in, even where a second factor should be needed.'
   },
+  'CWE-311': {
+    name: 'Missing Encryption of Sensitive Data',
+    kind: 'info-leak',
+    about:
+      'Sensitive data is stored or sent without encryption, so anyone who gets to it can read it.'
+  },
   'CWE-319': {
     name: 'Cleartext Transmission of Sensitive Information',
     kind: 'info-leak',
