@@ -190,6 +190,7 @@
     gap: var(--space-m);
     max-width: var(--measure);
     min-width: 0;
+    overflow-wrap: anywhere;
 
     & :global {
       h2,
