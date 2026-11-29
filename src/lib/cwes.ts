@@ -89,6 +89,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Rights get handed out or kept wrongly, so a user ends up with more than they should have.'
   },
+  'CWE-284': {
+    name: 'Improper Access Control',
+    kind: 'access-control',
+    about: 'The checks on who can do what are missing or wrong.'
+  },
   'CWE-287': {
     name: 'Improper Authentication',
     kind: 'auth-bypass',
