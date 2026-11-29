@@ -80,6 +80,13 @@ export type Card = Pick<
   | 'ecosystem'
 >;
 
+/** A card with how popular its project is, which the homepage sorts by */
+export type Listing = Card & {
+  /** A week's worth, where the registry says */
+  downloads?: number;
+  stars?: number;
+};
+
 export type RepoStats = {
   stars: number;
   forks: number;

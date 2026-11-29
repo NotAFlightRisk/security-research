@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byRelevance, type Signals } from '#lib/relevance.ts';
+import { rank, relevance, type Signals } from '#lib/relevance.ts';
 
 const report = (name: string, signals: Partial<Signals> = {}) => ({
   name,
@@ -8,9 +8,9 @@ const report = (name: string, signals: Partial<Signals> = {}) => ({
   ...signals
 });
 const names = (reports: ReturnType<typeof report>[]) =>
-  byRelevance(reports).map(({ name }) => name);
+  rank(reports, relevance).map(({ name }) => name);
 
-describe('byRelevance', () => {
+describe('relevance', () => {
   it('puts a CVE ahead of everything else', () => {
     expect(
       names([

@@ -1,10 +1,6 @@
-import type { Card, Severity } from './types.ts';
+import type { Listing, Severity } from './types.ts';
 
-export type Signals = Pick<Card, 'cve' | 'severity' | 'published'> & {
-  /** A week's worth, where the registry says */
-  downloads?: number;
-  stars?: number;
-};
+export type Signals = Pick<Listing, 'cve' | 'severity' | 'published' | 'downloads' | 'stars'>;
 
 const severity: Record<Severity, number> = { critical: 2, high: 1, medium: 0, low: 0 };
 
@@ -12,7 +8,7 @@ const severity: Record<Severity, number> = { critical: 2, high: 1, medium: 0, lo
 const magnitude = (count?: number) => (count ? Math.floor(Math.log10(count)) : -1);
 
 /** What makes a report worth seeing first, most important first */
-const factors: ((report: Signals) => number)[] = [
+export const relevance: ((report: Signals) => number)[] = [
   ({ cve }) => (cve ? 1 : 0),
   ({ downloads }) => magnitude(downloads),
   (report) => severity[report.severity],
@@ -20,8 +16,8 @@ const factors: ((report: Signals) => number)[] = [
   ({ published }) => Date.parse(published)
 ];
 
-/** Most relevant first, with each factor only deciding when the ones before it are level */
-export function byRelevance<Report extends Signals>(reports: Report[]) {
+/** Highest first, with each factor only deciding when the ones before it are level */
+export function rank<Report>(reports: Report[], factors: ((report: Report) => number)[]) {
   return reports
     .map((report) => ({ report, key: factors.map((factor) => factor(report)) }))
     .toSorted((a, b) => {

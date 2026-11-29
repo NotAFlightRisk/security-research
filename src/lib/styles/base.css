@@ -116,6 +116,12 @@ pre {
     transition-duration: 0s;
   }
 
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
+  }
+
   &[aria-current] {
     background: var(--button-bg-current);
   }

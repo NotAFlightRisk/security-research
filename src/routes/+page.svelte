@@ -1,7 +1,7 @@
 <script lang="ts">
   import EcosystemIcon from '#lib/components/EcosystemIcon.svelte';
   import KindIcon from '#lib/components/KindIcon.svelte';
-  import ReportList from '#lib/components/ReportList.svelte';
+  import ReportFinder from '#lib/components/ReportFinder.svelte';
   import { ecosystemPath, plural } from '#lib/site.ts';
 
   let { data } = $props();
@@ -16,10 +16,7 @@
   </p>
 </section>
 
-<section aria-labelledby="reports">
-  <h2 id="reports">Reports</h2>
-  <ReportList reports={data.reports} />
-</section>
+<ReportFinder reports={data.reports} />
 
 <div class="browse">
   <section aria-labelledby="types">
