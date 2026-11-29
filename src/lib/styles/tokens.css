@@ -23,6 +23,7 @@
   --severity-medium: light-dark(#7a4f00, #f7cd6b);
   --severity-high: light-dark(#9f3409, #fdac78);
   --severity-critical: light-dark(#a00f33, #ff93ab);
+  --bar: light-dark(#b07800, #d28e05);
   --chip-tint: 14%;
   --cell-tint: 9%;
 

@@ -14,14 +14,6 @@
     the people who look after it, and only then made public. These are the reports as I sent them,
     plus what happened after.
   </p>
-  <dl class="stats">
-    {#each data.stats as stat (stat)}
-      <div>
-        <dt>{stat.label}</dt>
-        <dd>{stat.value}</dd>
-      </div>
-    {/each}
-  </dl>
 </section>
 
 <section aria-labelledby="reports">
@@ -80,32 +72,6 @@
   .lede {
     max-width: var(--measure);
     font-size: var(--text-large);
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-l) var(--space-2xl);
-    margin: 0;
-
-    & div {
-      display: flex;
-      flex-direction: column-reverse;
-    }
-
-    & dt {
-      color: var(--text-muted);
-      font-size: var(--text-small);
-    }
-
-    & dd {
-      margin: 0;
-      font-size: var(--text-stat);
-      font-weight: var(--weight-title);
-      letter-spacing: var(--tracking-title);
-      line-height: var(--leading-title);
-      font-variant-numeric: tabular-nums;
-    }
   }
 
   section {

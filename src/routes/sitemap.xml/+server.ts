@@ -31,6 +31,7 @@ export async function GET() {
       ecosystemPath(key),
       newest(reports)!
     ]),
+    ['/stats', newest(all)],
     ['/api', undefined]
   ];
 

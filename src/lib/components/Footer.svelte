@@ -8,6 +8,7 @@
     { label: 'Weaknesses', href: '/cwe' },
     { label: 'Affected projects', href: '/projects' },
     { label: 'Ecosystems', href: '/ecosystems' },
+    { label: 'Stats', href: '/stats' },
     { label: 'API', href: '/api' }
   ];
   const elsewhere = [
