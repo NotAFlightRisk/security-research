@@ -79,6 +79,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Recursion with no depth limit, so deeply nested input runs out the stack and crashes the process.'
   },
+  'CWE-770': {
+    name: 'Allocation of Resources Without Limits or Throttling',
+    kind: 'exhaustion',
+    about:
+      'Nothing caps how much one request can make the server set aside, so a few can take it all.'
+  },
   'CWE-918': {
     name: 'Server-Side Request Forgery (SSRF)',
     kind: 'ssrf',
