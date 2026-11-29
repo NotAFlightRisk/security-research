@@ -10,6 +10,7 @@
   --text: light-dark(#151b23, #dbe0e9);
   --text-muted: light-dark(#4f5b6b, #9aa4b2);
   --link: light-dark(var(--text), var(--accent));
+  --link-hover: light-dark(#9a6700, var(--accent));
   --border: light-dark(#151b2324, #ffffff1f);
   --shadow: light-dark(#151b2338, #000000c7);
   --shadow-soft: light-dark(#151b232e, #000000a3);

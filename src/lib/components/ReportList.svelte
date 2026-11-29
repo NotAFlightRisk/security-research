@@ -62,8 +62,6 @@
     }
   }
 
-  /* icon on the left across both rows, severity beside the kind, and the ID
-     gets the full width underneath so it never has to squeeze past the chip */
   .top {
     display: grid;
     grid-template-columns: auto 1fr auto;
