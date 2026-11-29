@@ -66,6 +66,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A certificate gets trusted without the checks it needs, so a man in the middle can pass as the real server.'
   },
+  'CWE-306': {
+    name: 'Missing Authentication for Critical Functionality',
+    kind: 'auth-bypass',
+    about: 'Something important works without any login at all.'
+  },
   'CWE-346': {
     name: 'Origin Validation Error',
     kind: 'csrf',
