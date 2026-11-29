@@ -4,7 +4,7 @@
   import KindIcon from '#lib/components/KindIcon.svelte';
   import Severity from '#lib/components/Severity.svelte';
   import { kinds } from '#lib/kinds.ts';
-  import { advisoryUrl, formatDate, projectPath, reportPath } from '#lib/site.ts';
+  import { advisoryUrl, cveUrl, formatDate, projectPath, reportPath } from '#lib/site.ts';
   import Left from '~icons/tabler/arrow-left';
   import Right from '~icons/tabler/arrow-right';
   import External from '~icons/tabler/arrow-up-right';
@@ -28,15 +28,23 @@
         <Avatar login={owner} large />
         {report.repo}
       </a>
-      <a
-        class="button raised ghsa"
-        href={advisoryUrl(report.repo, report.ghsa)}
-        target="_blank"
-        rel="noopener"
-      >
-        {report.ghsa}
-        <External aria-hidden="true" />
-      </a>
+      <span class="ids">
+        {#if report.cve}
+          <a class="button raised" href={cveUrl(report.cve)} target="_blank" rel="noopener">
+            {report.cve}
+            <External aria-hidden="true" />
+          </a>
+        {/if}
+        <a
+          class="button raised"
+          href={advisoryUrl(report.repo, report.ghsa)}
+          target="_blank"
+          rel="noopener"
+        >
+          {report.ghsa}
+          <External aria-hidden="true" />
+        </a>
+      </span>
     </div>
     <p class="lede">{report.summary}</p>
     <dl class="glance">
@@ -135,7 +143,10 @@
     }
   }
 
-  .ghsa {
+  .ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
     font-family: var(--font-mono);
   }
 
