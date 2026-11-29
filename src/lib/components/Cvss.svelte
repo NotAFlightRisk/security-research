@@ -40,7 +40,7 @@
 
   /* the ones that make it easier for an attacker get the warm tint */
   .worst {
-    background: color-mix(in srgb, var(--severity-high) var(--chip-tint), transparent);
+    background: color-mix(in srgb, var(--severity-high) var(--cell-tint), transparent);
 
     & dd {
       color: var(--severity-high);
