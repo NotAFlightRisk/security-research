@@ -6,8 +6,7 @@
 
   // the rest of peng.ly, since this site's own pages are a click from the home page
   const links = [
-    { label: 'Projects', href: site.projects },
-    { label: 'Portfolio', href: site.portfolio },
+    { label: 'Projects', href: site.portfolio },
     { label: 'Blog', href: site.blog }
   ];
   let menu = $state<HTMLElement>();
