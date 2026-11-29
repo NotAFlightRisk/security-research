@@ -89,6 +89,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'crash',
     about: 'An error nothing catches takes the whole process down.'
   },
+  'CWE-250': {
+    name: 'Execution with Unnecessary Privileges',
+    kind: 'access-control',
+    about: 'Code runs with more rights than it needs, so a bug in it can do far more damage.'
+  },
   'CWE-269': {
     name: 'Improper Privilege Management',
     kind: 'access-control',
@@ -281,6 +286,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'exhaustion',
     about:
       'A size read from the input decides how much memory to grab, so one big number takes the lot.'
+  },
+  'CWE-829': {
+    name: 'Inclusion of Functionality from Untrusted Control Sphere',
+    kind: 'command-injection',
+    about: 'Code or config from somewhere untrusted gets loaded and run.'
   },
   'CWE-834': {
     name: 'Excessive Iteration',
