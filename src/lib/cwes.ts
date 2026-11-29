@@ -71,6 +71,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'auth-bypass',
     about: "The app doesn't properly prove who someone is, so they can pass as someone else."
   },
+  'CWE-290': {
+    name: 'Authentication Bypass by Spoofing',
+    kind: 'auth-bypass',
+    about:
+      'Something the attacker can fake, like a header or an email address, gets taken as proof of who they are.'
+  },
   'CWE-295': {
     name: 'Improper Certificate Validation',
     kind: 'tls',
