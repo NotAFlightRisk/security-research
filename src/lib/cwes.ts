@@ -151,6 +151,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'The server can be made to send requests wherever the attacker likes, including internal services only it can reach.'
   },
+  'CWE-939': {
+    name: 'Improper Authorization in Handler for Custom URL Scheme',
+    kind: 'access-control',
+    about: "A link using the app's own URL scheme can make it act without checking who sent it."
+  },
   'CWE-1321': {
     name: "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')",
     kind: 'prototype-pollution',
