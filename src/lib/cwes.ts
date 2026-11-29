@@ -122,6 +122,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Another site can make your browser send a request you never meant to, with your login attached.'
   },
+  'CWE-357': {
+    name: 'Insufficient UI Warning of Dangerous Operations',
+    kind: 'bug',
+    about: 'Something risky happens without a warning first, so you never get the chance to say no.'
+  },
   'CWE-384': {
     name: 'Session Fixation',
     kind: 'auth-bypass',
@@ -143,6 +148,12 @@ export const cwes: Record<string, Cwe> = {
     name: 'Improper Handling of Highly Compressed Data (Data Amplification)',
     kind: 'exhaustion',
     about: 'A small compressed input expands into something huge, eating the memory or disk.'
+  },
+  'CWE-451': {
+    name: 'User Interface (UI) Misrepresentation of Critical Information',
+    kind: 'bug',
+    about:
+      "The screen shows something different from what's really happening, so you make a choice you wouldn't have."
   },
   'CWE-488': {
     name: 'Exposure of Data Element to Wrong Session',
