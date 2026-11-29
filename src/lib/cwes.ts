@@ -177,6 +177,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Nothing caps how much one request can make the server set aside, so a few can take it all.'
   },
+  'CWE-776': {
+    name: "Improper Restriction of Recursive Entity References in DTDs ('XML Entity Expansion')",
+    kind: 'exhaustion',
+    about: 'XML entities that expand into each other blow a small document up into gigabytes.'
+  },
   'CWE-789': {
     name: 'Memory Allocation with Excessive Size Value',
     kind: 'exhaustion',
