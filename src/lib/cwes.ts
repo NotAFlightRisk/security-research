@@ -357,6 +357,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'access-control',
     about: "A link using the app's own URL scheme can make it act without checking who sent it."
   },
+  'CWE-943': {
+    name: 'Improper Neutralization of Special Elements in Data Query Logic',
+    kind: 'sql-injection',
+    about:
+      'Input gets built into a database query without escaping, so it can change what the query asks for.'
+  },
   'CWE-1236': {
     name: 'Improper Neutralization of Formula Elements in a CSV File',
     kind: 'command-injection',
