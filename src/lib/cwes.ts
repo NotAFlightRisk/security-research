@@ -193,6 +193,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'exhaustion',
     about: 'A loop that never finishes on certain input, so the process hangs.'
   },
+  'CWE-862': {
+    name: 'Missing Authorization',
+    kind: 'access-control',
+    about: "The app checks you're logged in but never checks you're allowed to do the thing."
+  },
   'CWE-863': {
     name: 'Incorrect Authorization',
     kind: 'access-control',
