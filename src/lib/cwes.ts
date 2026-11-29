@@ -105,6 +105,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'info-leak',
     about: "Data meant for one session or user turns up in someone else's."
   },
+  'CWE-502': {
+    name: 'Deserialization of Untrusted Data',
+    kind: 'deserialization',
+    about: 'Data from outside gets turned back into objects, and the objects get to run code.'
+  },
   'CWE-532': {
     name: 'Insertion of Sensitive Information into Log File',
     kind: 'info-leak',
