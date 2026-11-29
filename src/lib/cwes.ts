@@ -10,6 +10,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       "Input gets used without checking it's the shape it should be, so odd values reach code that never expected them."
   },
+  'CWE-22': {
+    name: "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+    kind: 'path-traversal',
+    about:
+      'A file path built from input can climb out of the folder it was meant for with a few ../.'
+  },
   'CWE-77': {
     name: "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
     kind: 'command-injection',
