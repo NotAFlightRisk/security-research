@@ -1,0 +1,116 @@
+/* peng.ly's palette for the dark side, and the blog's cool paper version of it for the light one */
+:root {
+  color-scheme: light dark;
+
+  --accent: #febc20;
+  --on-accent: #151b23;
+  --bg: light-dark(#f2f4f7, #151b23);
+  --surface: light-dark(#fff, #1f2731);
+  --surface-hover: light-dark(#e6eaf0, #28323e);
+  --text: light-dark(#151b23, #dbe0e9);
+  --text-muted: light-dark(#4f5b6b, #9aa4b2);
+  --link: light-dark(var(--text), var(--accent));
+  --border: light-dark(#151b2324, #ffffff1f);
+  --shadow: light-dark(#151b2338, #000000c7);
+  --shadow-soft: light-dark(#151b232e, #000000a3);
+  --button-bg: #0000001f;
+  --button-bg-current: #00000033;
+  --button-press: #00000033;
+  --star: light-dark(#b07800, var(--accent));
+
+  --severity-low: light-dark(#1d6b8a, #7cc4e0);
+  --severity-medium: light-dark(#8a5a00, #f5c451);
+  --severity-high: light-dark(#b23c0a, #fb9a5c);
+  --severity-critical: light-dark(#b3123a, #ff7a98);
+  --chip-tint: 14%;
+
+  --code-bg: light-dark(#e6eaf0, #0e1319);
+  --code-foreground: var(--text);
+  --code-background: var(--code-bg);
+  --code-token-keyword: light-dark(#9a3412, var(--accent));
+  --code-token-string: light-dark(#166534, #a5d6a7);
+  --code-token-string-expression: var(--code-token-string);
+  --code-token-constant: light-dark(#1d4ed8, #90caf9);
+  --code-token-function: light-dark(#7e22ce, #ce93d8);
+  --code-token-parameter: var(--text);
+  --code-token-punctuation: var(--text-muted);
+  --code-token-comment: var(--text-muted);
+  --code-token-link: var(--code-token-constant);
+  --quote-border: 0.25rem solid var(--border);
+
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-base: clamp(1.0625rem, 0.875rem + 0.3125vw, 1.1875rem);
+  --text-small: calc(var(--text-base) * 7 / 9);
+  --text-tiny: calc(var(--text-base) * 2 / 3);
+  --text-large: calc(var(--text-base) * 10 / 9);
+  --text-h3: clamp(1.25rem, 3vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 5vw, 2.5rem);
+  --text-title: clamp(2.25rem, 7vw, 4.25rem);
+  --text-report: clamp(1.875rem, 4.5vw, 3.25rem);
+  --text-stat: clamp(2rem, 6vw, 3.5rem);
+  --text-brand: clamp(1.5rem, 5vw, 2rem);
+  --weight-title: 800;
+  --weight-strong: 600;
+  --leading: 1.5;
+  --leading-tight: 1.15;
+  --leading-title: 1;
+  --leading-brand: 0.8;
+  --tracking-title: -0.04em;
+  --tracking-brand: -0.05em;
+  --tracking-caps: 0.08em;
+  --measure: 70ch;
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --gutter: clamp(1rem, 3vw, 4rem);
+  --section-gap: clamp(1.5rem, 4vw, 2.5rem);
+  --page: 84rem;
+  --sidebar: 22rem;
+  --card-min: 22rem;
+
+  --radius: 3px;
+  --radius-round: 999px;
+  --bar-height: 4rem;
+  --bar-shadow: 0 4px 2px var(--shadow);
+  --panel-shadow: 1px 2px var(--shadow-soft);
+  --lift-shadow: 0 0.75rem 1.5rem -0.75rem var(--shadow);
+  --button-shadow: inset 0 -3px 0 var(--button-press);
+  --button-shadow-pressed: inset 0 -6px 0 var(--button-press);
+  --target: 2.75rem;
+  --icon: 1.5rem;
+  --icon-small: 1.125rem;
+  --tile: 2.75rem;
+  --tile-large: clamp(3.5rem, 8vw, 4.5rem);
+  --avatar: 1.75rem;
+  --avatar-large: 2.25rem;
+  --dot: 0.75rem;
+  --rail: 2px;
+  --outline: 0.15rem solid currentColor;
+  --outline-offset: 0.25rem;
+  --underline: 0.15em;
+  --underline-offset: 0.2em;
+  --separator: 1px solid var(--border);
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --peek-ease: cubic-bezier(0.25, 1.2, 0.5, 1);
+  --quick: 0.15s;
+  --settle: 0.3s;
+  --peek: 0.8s;
+  --hover-lift: -0.125rem;
+  --blink-every: 7s;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,193 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/* hidden means hidden, whatever display it's been given */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: calc(var(--bar-height) + var(--space-l));
+  scrollbar-color: var(--text-muted) var(--bg);
+  accent-color: var(--accent);
+  caret-color: var(--link);
+  text-size-adjust: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-base) / var(--leading) var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: var(--weight-title);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: var(--underline-offset);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: var(--outline);
+  outline-offset: var(--outline-offset);
+}
+
+/* peng.ly's little buttons, dark tint on yellow with a press you can feel */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--target);
+  padding: var(--space-xs) var(--space-s);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--button-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--quick) var(--ease),
+    color var(--quick) var(--ease),
+    box-shadow var(--quick) var(--ease);
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--button-shadow);
+    }
+  }
+
+  /* goes down the moment you press, comes back up in its own time */
+  &:active {
+    box-shadow: var(--button-shadow-pressed);
+    transition-duration: 0s;
+  }
+
+  &[aria-current] {
+    background: var(--button-bg-current);
+  }
+
+  /* off the yellow bar the tint vanishes, so these get a panel or go yellow themselves */
+  &.raised {
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+
+    /* white on a white panel vanishes, so it takes the tint instead */
+    .panel & {
+      background: var(--button-bg);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+    }
+  }
+
+  &.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  & svg {
+    width: var(--icon-small);
+    height: var(--icon-small);
+  }
+}
+
+.panel {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow:
+    var(--panel-shadow),
+    0 0 0 1px var(--border);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.visually-hidden:not(:focus-within, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* a theme swap fades where the browser can, with the bar holding still on top */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
