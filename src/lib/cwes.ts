@@ -49,6 +49,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'sql-injection',
     about: 'Input gets pasted into an SQL query, so it can change what the query does.'
   },
+  'CWE-93': {
+    name: "Improper Neutralization of CRLF Sequences ('CRLF Injection')",
+    kind: 'bug',
+    about:
+      "A line break in input starts a new line where it shouldn't, so it can add headers or entries of its own."
+  },
   'CWE-116': {
     name: 'Improper Encoding or Escaping of Output',
     kind: 'xss',
