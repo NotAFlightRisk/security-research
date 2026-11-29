@@ -302,6 +302,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'exhaustion',
     about: 'A loop that never finishes on certain input, so the process hangs.'
   },
+  'CWE-843': {
+    name: "Access of Resource Using Incompatible Type ('Type Confusion')",
+    kind: 'bug',
+    about:
+      'A value of one type gets treated as another, so a check meant for one slips past the other.'
+  },
   'CWE-862': {
     name: 'Missing Authorization',
     kind: 'access-control',
