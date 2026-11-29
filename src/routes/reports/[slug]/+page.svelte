@@ -230,6 +230,10 @@
         display: grid;
         gap: var(--space-2xs);
         padding-left: var(--space-l);
+
+        > li {
+          min-width: 0;
+        }
       }
 
       ul {
