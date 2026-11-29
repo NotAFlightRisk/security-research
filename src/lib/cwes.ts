@@ -72,6 +72,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'crash',
     about: 'An error nothing catches takes the whole process down.'
   },
+  'CWE-269': {
+    name: 'Improper Privilege Management',
+    kind: 'access-control',
+    about:
+      'Rights get handed out or kept wrongly, so a user ends up with more than they should have.'
+  },
   'CWE-287': {
     name: 'Improper Authentication',
     kind: 'auth-bypass',
