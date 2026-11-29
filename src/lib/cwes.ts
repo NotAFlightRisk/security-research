@@ -83,6 +83,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A signature gets accepted without being checked properly, so forged data passes as genuine.'
   },
+  'CWE-352': {
+    name: 'Cross-Site Request Forgery (CSRF)',
+    kind: 'csrf',
+    about:
+      'Another site can make your browser send a request you never meant to, with your login attached.'
+  },
   'CWE-384': {
     name: 'Session Fixation',
     kind: 'auth-bypass',
