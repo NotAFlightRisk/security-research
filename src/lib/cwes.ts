@@ -205,6 +205,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'A size read from the input decides how much memory to grab, so one big number takes the lot.'
   },
+  'CWE-834': {
+    name: 'Excessive Iteration',
+    kind: 'exhaustion',
+    about: 'A loop runs as many times as the input says, so a crafted input keeps it busy for ages.'
+  },
   'CWE-835': {
     name: "Loop with Unreachable Exit Condition ('Infinite Loop')",
     kind: 'exhaustion',
