@@ -263,6 +263,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'info-leak',
     about: 'Secrets get written to logs, where more people can read them than should.'
   },
+  'CWE-564': {
+    name: 'Use of Hibernate with HQL/SQL Query String Containing External Input',
+    kind: 'sql-injection',
+    about: 'Input gets pasted into a Hibernate query, so it can rewrite the query.'
+  },
   'CWE-611': {
     name: 'Improper Restriction of XML External Entity Reference',
     kind: 'info-leak',
