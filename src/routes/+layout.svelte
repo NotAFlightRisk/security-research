@@ -23,7 +23,7 @@
 
   // pages cross-fade where the browser can, same as a theme swap, but not when only the URL changes
   onNavigate((navigation) => {
-    if (navigation.shallow || !document.startViewTransition) return;
+    if ((navigation.type === 'goto' && navigation.shallow) || !document.startViewTransition) return;
     return new Promise((resolve) => {
       document.startViewTransition(async () => {
         resolve();

@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { afterNavigate, goto } from '$app/navigation';
-  import { navigating, page } from '$app/state';
-  import { onDestroy } from 'svelte';
+  import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
+  import { navigating } from '$app/state';
   import { facets, find, fromParams, narrowing, sorts, toParams } from '#lib/finder.ts';
   import { plural } from '#lib/site.ts';
   import type { Listing } from '#lib/types.ts';
@@ -18,8 +17,9 @@
   // fresh loads match the prerendered list, coming back starts filtered to keep the scroll
   const initial = fromParams(navigating.to?.url.searchParams ?? new URLSearchParams());
   let query = $state(initial);
-  let open = $state(toParams(initial).size > 0);
+  let open = $state(false);
   let toggle: HTMLButtonElement;
+  let search: HTMLInputElement;
 
   const results = $derived(find(reports, query));
   const count = $derived(results.shown.length);
@@ -27,10 +27,10 @@
   const changed = $derived(toParams(query).size > 0);
 
   // the URL holds the query, so a link to it can be shared and any other way here starts afresh
-  afterNavigate(({ shallow }) => {
-    if (shallow) return;
-    query = fromParams(page.url.searchParams);
-    if (changed) open = true;
+  afterNavigate(({ type, shallow }) => {
+    if (type === 'goto' && shallow) return;
+    query = fromParams(new URLSearchParams(location.search));
+    if (type === 'enter' && changed) open = true;
   });
 
   let pending: ReturnType<typeof setTimeout> | undefined;
@@ -45,11 +45,12 @@
     }, 300);
   }
 
-  onDestroy(() => clearTimeout(pending));
+  beforeNavigate(() => clearTimeout(pending));
 
   function clear() {
     query = fromParams(new URLSearchParams());
     remember();
+    (open ? search : toggle).focus();
   }
 
   function close() {
@@ -98,6 +99,7 @@
             <span class="control search">
               <Search aria-hidden="true" />
               <input
+                bind:this={search}
                 type="search"
                 bind:value={query.q}
                 placeholder="Title, project, CVE…"
