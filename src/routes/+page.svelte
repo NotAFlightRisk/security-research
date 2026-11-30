@@ -1,6 +1,7 @@
 <script lang="ts">
+  import EcosystemIcon from '#lib/components/EcosystemIcon.svelte';
   import KindIcon from '#lib/components/KindIcon.svelte';
-  import ReportList from '#lib/components/ReportList.svelte';
+  import ReportFinder from '#lib/components/ReportFinder.svelte';
   import { ecosystemPath, plural } from '#lib/site.ts';
 
   let { data } = $props();
@@ -9,24 +10,12 @@
 <section class="intro" aria-labelledby="title">
   <h1 id="title">Security research</h1>
   <p class="lede">
-    Vulnerabilities I've found in open source projects. Each one was reported privately, fixed by
-    the people who look after it, and only then made public. These are the reports as I sent them,
-    plus what happened after.
+    Vulnerabilities I've found and reported in open source projects. Each has been privately
+    reported and patched before publishing. The goal is to help make open source safer.
   </p>
-  <dl class="stats">
-    {#each data.stats as stat (stat)}
-      <div>
-        <dt>{stat.label}</dt>
-        <dd>{stat.value}</dd>
-      </div>
-    {/each}
-  </dl>
 </section>
 
-<section aria-labelledby="reports">
-  <h2 id="reports">Reports</h2>
-  <ReportList reports={data.reports} />
-</section>
+<ReportFinder reports={data.reports} />
 
 <div class="browse">
   <section aria-labelledby="types">
@@ -52,6 +41,7 @@
       {#each data.ecosystems as ecosystem (ecosystem)}
         <li>
           <a class="panel" href={ecosystemPath(ecosystem.key)}>
+            <EcosystemIcon ecosystem={ecosystem.key} tile />
             <span>
               <strong>{ecosystem.name}</strong>
               <small class="muted">{plural(ecosystem.count, 'report')}</small>
@@ -60,7 +50,6 @@
         </li>
       {/each}
     </ul>
-    <p><a href="/projects">Every affected project</a> · <a href="/cwe">Every weakness</a></p>
   </section>
 </div>
 
@@ -78,32 +67,6 @@
   .lede {
     max-width: var(--measure);
     font-size: var(--text-large);
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-l) var(--space-2xl);
-    margin: 0;
-
-    & div {
-      display: flex;
-      flex-direction: column-reverse;
-    }
-
-    & dt {
-      color: var(--text-muted);
-      font-size: var(--text-small);
-    }
-
-    & dd {
-      margin: 0;
-      font-size: var(--text-stat);
-      font-weight: var(--weight-title);
-      letter-spacing: var(--tracking-title);
-      line-height: var(--leading-title);
-      font-variant-numeric: tabular-nums;
-    }
   }
 
   section {
@@ -158,9 +121,5 @@
     & small {
       font-size: var(--text-small);
     }
-  }
-
-  .browse section:last-child a.panel {
-    padding-left: var(--space-m);
   }
 </style>

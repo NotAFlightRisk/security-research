@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cwes } from '#lib/cwes.ts';
+  import { cwes, mitre } from '#lib/cwes.ts';
   import { ecosystems } from '#lib/ecosystems.ts';
   import { kinds } from '#lib/kinds.ts';
   import { fixLabel, links } from '#lib/links.ts';
@@ -7,6 +7,7 @@
   import type { Downloads, RepoStats, Report } from '#lib/types.ts';
   import External from '~icons/tabler/arrow-up-right';
   import Bug from '~icons/tabler/bug';
+  import Chevron from '~icons/tabler/chevron-right';
   import Code from '~icons/tabler/code';
   import Download from '~icons/tabler/download';
   import Fork from '~icons/tabler/git-fork';
@@ -66,7 +67,25 @@
     <ul class="cwes">
       {#each report.cwes as id (id)}
         <li>
-          <a href={cwePath(id)}><code>{id}</code> {cwes[id].name}</a>
+          <details>
+            <summary>
+              <Chevron aria-hidden="true" />
+              <code>{id}</code>
+            </summary>
+            <div class="cwe">
+              <strong>{cwes[id].name}</strong>
+              <p class="muted">{cwes[id].about}</p>
+              <ul class="links">
+                <li><a href={cwePath(id)}><span>Every report with {id}</span></a></li>
+                <li>
+                  <a href={mitre(id)} target="_blank" rel="noopener">
+                    <span>{id} on MITRE</span>
+                    <External aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </details>
         </li>
       {/each}
     </ul>
@@ -244,19 +263,70 @@
     display: grid;
     gap: var(--space-xs);
 
-    & a {
-      text-decoration: none;
+    & details {
+      interpolate-size: allow-keywords;
 
-      @media (hover: hover) {
-        &:hover {
-          text-decoration: underline;
-        }
+      &::details-content {
+        block-size: 0;
+        overflow-y: clip;
+        opacity: 0;
+        transition:
+          block-size var(--settle) var(--ease),
+          opacity var(--settle) var(--ease),
+          content-visibility var(--settle) allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+
+    & summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      & :global(svg) {
+        width: var(--icon-small);
+        height: var(--icon-small);
+        color: var(--text-muted);
+      }
+    }
+
+    & [open] > summary :global(svg) {
+      rotate: 90deg;
+    }
+
+    & :is(summary, a),
+    & :global(svg) {
+      transition:
+        color var(--quick) var(--ease),
+        rotate var(--settle) var(--ease);
+    }
+
+    @media (hover: hover) {
+      & :is(summary, a):hover,
+      & :is(summary, a):hover :global(svg) {
+        color: var(--link-hover);
       }
     }
 
     & code {
       font-weight: var(--weight-strong);
     }
+  }
+
+  .cwe {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-xs) 0 var(--space-2xs) calc(var(--icon-small) + var(--space-2xs));
   }
 
   table {

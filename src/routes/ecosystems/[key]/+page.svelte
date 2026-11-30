@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EcosystemIcon from '#lib/components/EcosystemIcon.svelte';
   import Intro from '#lib/components/Intro.svelte';
   import ReportList from '#lib/components/ReportList.svelte';
   import { plural } from '#lib/site.ts';
@@ -7,7 +8,9 @@
   const ecosystem = $derived(data.ecosystem);
 </script>
 
-<Intro title={ecosystem.name} lede={ecosystem.about} />
+<Intro title={ecosystem.name} lede={ecosystem.about}>
+  {#snippet icon()}<EcosystemIcon ecosystem={ecosystem.key} tile />{/snippet}
+</Intro>
 
 <section aria-labelledby="reports">
   <h2 id="reports">{plural(ecosystem.reports.length, 'report')}</h2>

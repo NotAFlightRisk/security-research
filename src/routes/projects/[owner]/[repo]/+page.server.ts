@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { byProject } from '#lib/server/catalogue.ts';
+import { downloads } from '#lib/server/downloads.ts';
 import { repoStats } from '#lib/server/github.ts';
 import { projectPath } from '#lib/site.ts';
 
@@ -14,10 +15,14 @@ export async function load({ params }) {
   const project = (await byProject()).find(({ repo }) => repo.toLowerCase() === path);
   if (!project) error(404, "I haven't reported anything to that project");
 
-  const stats = await repoStats(project.repo);
+  const [stats, weekly] = await Promise.all([
+    repoStats(project.repo),
+    downloads(project.reports[0].ecosystem, project.pkg)
+  ]);
   return {
     project,
     stats,
+    downloads: weekly,
     meta: {
       title: `${project.repo} security reports`,
       description:

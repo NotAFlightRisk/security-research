@@ -29,7 +29,11 @@ function group(all: Report[], keys: (report: Report) => string[]) {
 // GitHub doesn't mind the case of owner/repo, so neither do we
 export async function byProject() {
   const groups = group(await reports(), (report) => [report.repo.toLowerCase()]);
-  return [...groups].map(([, list]) => ({ repo: list[0].repo, reports: list.map(card) }));
+  return [...groups].map(([, list]) => ({
+    repo: list[0].repo,
+    pkg: list[0].packages[0].name,
+    reports: list.map(card)
+  }));
 }
 
 export async function byCwe() {

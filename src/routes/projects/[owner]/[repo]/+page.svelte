@@ -4,11 +4,12 @@
   import { formatCount, github, plural } from '#lib/site.ts';
   import External from '~icons/tabler/arrow-up-right';
   import Code from '~icons/tabler/code';
+  import Download from '~icons/tabler/download';
   import Licence from '~icons/tabler/license';
   import Star from '~icons/tabler/star';
 
   let { data } = $props();
-  const { project, stats } = $derived(data);
+  const { project, stats, downloads } = $derived(data);
 </script>
 
 <Intro title={project.repo} lede={stats.description} login={project.repo.split('/')[0]}>
@@ -17,6 +18,11 @@
       {#if stats.language}<li><Code aria-hidden="true" /> {stats.language}</li>{/if}
       {#if stats.licence}<li><Licence aria-hidden="true" /> {stats.licence}</li>{/if}
       <li><Star aria-hidden="true" /> {formatCount(stats.stars)} stars</li>
+      {#if downloads}
+        <li>
+          <Download aria-hidden="true" /> ~{formatCount(downloads.count)} downloads a {downloads.period}
+        </li>
+      {/if}
     </ul>
     <a class="button raised" href={github(project.repo)} target="_blank" rel="noopener">
       On GitHub <External aria-hidden="true" />

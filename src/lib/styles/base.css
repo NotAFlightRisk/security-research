@@ -116,6 +116,12 @@ pre {
     transition-duration: 0s;
   }
 
+  &:is(:disabled, :has(> input:disabled)) {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
+  }
+
   &[aria-current] {
     background: var(--button-bg-current);
   }
@@ -155,6 +161,25 @@ pre {
   box-shadow:
     var(--panel-shadow),
     0 0 0 1px var(--border);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  & svg {
+    width: var(--icon);
+    height: var(--icon);
+  }
+}
+
+.tile {
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .muted {

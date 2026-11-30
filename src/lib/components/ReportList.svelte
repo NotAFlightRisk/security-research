@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { kinds } from '#lib/kinds.ts';
   import { formatDate, reportPath } from '#lib/site.ts';
   import type { Card } from '#lib/types.ts';
   import Avatar from './Avatar.svelte';
@@ -14,6 +15,7 @@
     <li class="panel">
       <div class="top">
         <KindIcon kind={report.kind} tile />
+        <strong>{kinds[report.kind].name}</strong>
         <Severity severity={report.severity} />
         <code>{report.cve ?? report.ghsa}</code>
       </div>
@@ -41,16 +43,19 @@
     grid-template-rows: auto auto 1fr auto;
     gap: var(--space-s);
     padding: var(--space-l);
-    transition:
-      translate var(--quick) var(--ease),
-      box-shadow var(--quick) var(--ease);
+    transition: box-shadow var(--settle) var(--ease);
 
     @media (hover: hover) {
       &:hover {
-        translate: 0 var(--hover-lift);
         box-shadow:
-          var(--lift-shadow),
-          0 0 0 1px var(--border);
+          var(--panel-shadow),
+          0 0 0 2px var(--link-hover);
+        transition-duration: var(--quick);
+
+        & h3 {
+          color: var(--link-hover);
+          transition-duration: var(--quick);
+        }
       }
     }
 
@@ -61,15 +66,32 @@
   }
 
   .top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-s);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: var(--space-s);
+    row-gap: var(--space-3xs);
+    line-height: var(--leading-tight);
+
+    & > :global(.icon) {
+      grid-row: span 2;
+      align-self: center;
+    }
+
+    & > :global(.severity) {
+      align-self: last baseline;
+    }
+
+    & strong {
+      align-self: last baseline;
+      font-size: var(--text-small);
+      font-weight: var(--weight-strong);
+    }
 
     & code {
-      margin-left: auto;
+      grid-column: 2 / -1;
+      align-self: start;
       color: var(--text-muted);
-      font-size: var(--text-small);
+      font-size: var(--text-tiny);
     }
   }
 
@@ -79,9 +101,10 @@
     font-size: var(--text-h3);
     line-height: var(--leading-tight);
     letter-spacing: -0.02em;
+    transition: color var(--settle) var(--ease);
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 
   a {

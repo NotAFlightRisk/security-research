@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EcosystemIcon from '#lib/components/EcosystemIcon.svelte';
   import Intro from '#lib/components/Intro.svelte';
   import { ecosystemPath, plural } from '#lib/site.ts';
 
@@ -14,6 +15,7 @@
   {#each data.ecosystems as ecosystem (ecosystem)}
     <li>
       <a class="panel" href={ecosystemPath(ecosystem.key)}>
+        <EcosystemIcon ecosystem={ecosystem.key} tile />
         <strong>{ecosystem.name}</strong>
         <span class="muted">{ecosystem.about}</span>
         <small class="muted">{plural(ecosystem.count, 'report')}</small>
@@ -31,8 +33,10 @@
 
   a {
     display: grid;
+    grid-template-columns: auto 1fr;
     align-content: start;
-    gap: var(--space-2xs);
+    align-items: center;
+    gap: var(--space-2xs) var(--space-s);
     height: 100%;
     padding: var(--space-m) var(--space-l);
     text-decoration: none;
@@ -41,6 +45,10 @@
       &:hover {
         background: var(--surface-hover);
       }
+    }
+
+    & .muted {
+      grid-column: 1 / -1;
     }
   }
 
