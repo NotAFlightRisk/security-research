@@ -25,10 +25,12 @@
   onNavigate((navigation) => {
     if ((navigation.type === 'goto' && navigation.shallow) || !document.startViewTransition) return;
     return new Promise((resolve) => {
-      document.startViewTransition(async () => {
+      const fade = document.startViewTransition(async () => {
         resolve();
         await navigation.complete;
       });
+      // a newer navigation can cut this short, no need to make a scene about it
+      Promise.allSettled([fade.updateCallbackDone, fade.ready, fade.finished]);
     });
   });
 </script>
