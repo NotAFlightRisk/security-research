@@ -23,7 +23,7 @@
 </script>
 
 <ol class={{ meter: of }}>
-  {#each rows as row (row.name)}
+  {#each rows as row (row)}
     <li class={{ rest: row.rest }}>
       <span class="name">
         {#if label}
