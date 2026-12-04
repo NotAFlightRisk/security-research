@@ -15,7 +15,6 @@ fixes:
 credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: dangreen, role: remediation_developer }
-  - { login: ameennu05-del, role: remediation_reviewer }
 timeline:
   - { date: 2026-09-07, event: reported }
   - { date: 2026-11-01, event: patched }
