@@ -12,6 +12,8 @@ fixes:
   - https://github.com/KashCal/KashCal/commit/5090ecbca1bcb629a6fba052016001316e0f0302
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: one-kash, role: coordinator }
+  - { login: one-kash, role: remediation_developer }
 timeline:
   - { date: 2026-08-20, event: reported }
   - { date: 2026-08-20, event: triaged }

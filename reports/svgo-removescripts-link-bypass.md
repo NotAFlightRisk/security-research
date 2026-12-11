@@ -19,6 +19,9 @@ fixes:
   - https://github.com/svg/svgo/pull/2272
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: lissy93, role: analyst }
+  - { login: TrySound, role: coordinator }
+  - { login: TrySound, role: remediation_developer }
 timeline:
   - { date: 2026-08-24, event: reported }
   - { date: 2026-08-24, event: triaged }

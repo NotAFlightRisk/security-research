@@ -32,6 +32,7 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: JanKallman, role: coordinator }
   - { login: JanKallman, role: remediation_developer }
+  - { login: swmal, role: remediation_reviewer }
 timeline:
   - { date: 2026-09-28, event: reported }
   - { date: 2026-09-28, event: triaged }

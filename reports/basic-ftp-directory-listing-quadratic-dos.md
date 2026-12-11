@@ -13,6 +13,8 @@ fixes:
   - https://github.com/patrickjuchli/basic-ftp/commit/d0d9e07c56e519587bb50532ac6eadbb0cb0cfe9
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: patrickjuchli, role: coordinator }
+  - { login: patrickjuchli, role: remediation_developer }
 timeline:
   - { date: 2026-08-26, event: reported }
   - { date: 2026-08-26, event: triaged }

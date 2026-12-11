@@ -18,6 +18,8 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: fGeorjje, role: reporter }
   - { login: Hoishin, role: remediation_developer }
+  - { login: TreZc0, role: coordinator }
+  - { login: EwanLyon, role: coordinator }
 timeline:
   - { date: 2026-11-05, event: reported }
   - { date: 2026-11-17, event: triaged }

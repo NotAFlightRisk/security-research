@@ -16,6 +16,8 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: tonyandrewmeyer, role: coordinator }
   - { login: tonyandrewmeyer, role: remediation_developer }
+  - { login: hpidcock, role: coordinator }
+  - { login: james-garner-canonical, role: coordinator }
 timeline:
   - { date: 2026-09-29, event: reported }
   - { date: 2026-09-29, event: triaged }

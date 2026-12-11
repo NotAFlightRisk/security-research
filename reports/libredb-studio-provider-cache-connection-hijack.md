@@ -17,6 +17,7 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: cevheri, role: coordinator }
   - { login: cevheri, role: remediation_developer }
+  - { login: kaya-abdullah, role: coordinator }
 timeline:
   - { date: 2026-09-20, event: reported }
   - { date: 2026-09-20, event: patched }

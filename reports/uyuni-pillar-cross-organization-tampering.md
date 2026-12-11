@@ -20,6 +20,7 @@ credits:
   - { login: anvanster, role: finder }
   - { login: deneb-alpha, role: coordinator }
   - { login: cbosdo, role: remediation_developer }
+  - { login: antogaro, role: remediation_reviewer }
 timeline:
   - { date: 2026-10-13, event: cve }
   - { date: 2026-11-23, event: reported }

@@ -17,6 +17,7 @@ credits:
   - { login: amanverma-wsu, role: reporter }
   - { login: basavesh, role: reporter }
   - { login: swarnpriya, role: reporter }
+  - { login: gaopeng32, role: reporter }
   - { login: xizhibei, role: remediation_developer }
 timeline:
   - { date: 2026-11-19, event: reported }

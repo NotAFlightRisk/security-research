@@ -16,6 +16,9 @@ fixes:
   - https://github.com/markdown-it/markdown-it/commit/ad70f6b7cff64bee10e42a774147112480ca0d49
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: lissy93, role: finder }
+  - { login: puzrin, role: coordinator }
+  - { login: puzrin, role: remediation_developer }
 timeline:
   - { date: 2026-08-19, event: reported }
   - { date: 2026-08-20, event: triaged }
