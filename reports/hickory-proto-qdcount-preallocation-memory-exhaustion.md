@@ -17,6 +17,7 @@ credits:
   - { login: divergentdave, role: coordinator }
 timeline:
   - { date: 2026-09-18, event: reported }
+  - { date: 2026-09-18, event: triaged }
   - { date: 2026-11-24, event: patched }
   - { date: 2026-11-24, event: released, note: 0.26.4 }
   - { date: 2026-11-24, event: published }

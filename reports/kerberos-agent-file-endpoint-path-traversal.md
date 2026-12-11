@@ -22,6 +22,7 @@ timeline:
   - { date: 2026-10-03, event: reported }
   - { date: 2026-10-21, event: patched }
   - { date: 2026-10-21, event: released, note: 3.13.0 }
+  - { date: 2026-11-21, event: triaged }
   - { date: 2026-11-21, event: published }
 links:
   - { label: 3.13.0 release notes, url: 'https://github.com/kerberos-io/agent/releases/tag/v3.13.0' }

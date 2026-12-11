@@ -17,6 +17,7 @@ credits:
   - { login: andynu, role: remediation_developer }
 timeline:
   - { date: 2026-09-27, event: reported }
+  - { date: 2026-09-27, event: triaged }
   - { date: 2026-09-27, event: patched }
   - { date: 2026-09-27, event: released, note: 4.0.1 and 3.1.1 }
   - { date: 2026-09-27, event: published }

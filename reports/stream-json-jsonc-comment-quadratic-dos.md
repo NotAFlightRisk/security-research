@@ -15,6 +15,8 @@ fixes:
   - https://github.com/uhop/stream-json/commit/c0299dc168ce9455ef5ca5b6a0f6850ee7fa0468
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: uhop, role: coordinator }
+  - { login: uhop, role: remediation_developer }
 timeline:
   - { date: 2026-08-26, event: reported }
   - { date: 2026-08-28, event: patched }

@@ -15,6 +15,7 @@ credits:
   - { login: cmintey, role: remediation_developer }
 timeline:
   - { date: 2026-10-15, event: reported }
+  - { date: 2026-10-16, event: triaged }
   - { date: 2026-10-16, event: patched }
   - { date: 2026-10-23, event: released, note: 0.69.0 }
   - { date: 2026-11-04, event: published }

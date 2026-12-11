@@ -15,6 +15,7 @@ credits:
   - { login: florianholzapfel, role: remediation_developer }
 timeline:
   - { date: 2026-11-09, event: reported }
+  - { date: 2026-11-10, event: triaged }
   - { date: 2026-11-11, event: patched }
   - { date: 2026-11-11, event: released, note: 9.0.14 }
   - { date: 2026-11-11, event: published }

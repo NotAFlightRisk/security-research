@@ -19,12 +19,12 @@ export const roles = {
 export type Role = keyof typeof roles;
 
 export const milestones = {
-  reported: 'Reported privately',
-  accepted: 'Accepted',
-  patched: 'Fix merged',
-  released: 'Fixed version out',
-  published: 'Advisory published',
-  cve: 'CVE published',
+  reported: 'Reported',
+  triaged: 'Triaged',
+  patched: 'Fixed',
+  released: 'Fixed',
+  published: 'Published',
+  cve: 'CVE assigned',
   reviewed: 'Added to the GitHub Advisory Database'
 } as const;
 export type Milestone = keyof typeof milestones;

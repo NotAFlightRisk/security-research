@@ -17,6 +17,7 @@ credits:
   - { login: puzrin, role: remediation_developer }
 timeline:
   - { date: 2026-09-28, event: reported }
+  - { date: 2026-09-28, event: triaged }
   - { date: 2026-10-25, event: patched }
   - { date: 2026-10-26, event: released, note: 7.5.0 }
   - { date: 2026-10-26, event: published }

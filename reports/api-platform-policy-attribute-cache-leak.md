@@ -21,6 +21,7 @@ credits:
   - { login: soyuka, role: remediation_developer }
 timeline:
   - { date: 2026-10-12, event: reported }
+  - { date: 2026-11-03, event: triaged }
   - { date: 2026-11-06, event: patched }
   - { date: 2026-11-06, event: released, note: '4.4.7 and 5.0.6' }
   - { date: 2026-11-06, event: published }

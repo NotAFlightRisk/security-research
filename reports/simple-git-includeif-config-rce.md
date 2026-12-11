@@ -22,6 +22,7 @@ timeline:
   - { date: 2026-09-22, event: reported }
   - { date: 2026-09-23, event: patched }
   - { date: 2026-09-25, event: released, note: 4.0.0 }
+  - { date: 2026-09-26, event: triaged }
   - { date: 2026-09-26, event: published }
   - { date: 2026-09-29, event: cve }
   - { date: 2026-10-05, event: reviewed }

@@ -15,6 +15,7 @@ credits:
   - { login: Byron, role: remediation_developer }
 timeline:
   - { date: 2026-09-24, event: reported }
+  - { date: 2026-09-24, event: triaged }
   - { date: 2026-09-25, event: patched }
   - { date: 2026-09-25, event: released, note: 0.35.0 }
   - { date: 2026-09-25, event: published }

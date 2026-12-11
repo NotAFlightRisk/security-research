@@ -14,6 +14,7 @@ fixes:
   - https://github.com/artifacthub/hub/pull/4950
 credits:
   - { login: NotAFlightRisk, role: finder }
+  - { login: tonghuaroot, role: finder }
   - { login: tegioz, role: remediation_developer }
   - { login: cynthia-sg, role: remediation_reviewer }
 timeline:

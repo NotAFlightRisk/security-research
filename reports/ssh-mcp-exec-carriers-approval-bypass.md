@@ -16,6 +16,7 @@ credits:
   - { login: tufantunc, role: remediation_developer }
 timeline:
   - { date: 2026-10-21, event: reported }
+  - { date: 2026-10-21, event: triaged }
   - { date: 2026-10-21, event: patched }
   - { date: 2026-10-21, event: released, note: 2.20.0 }
   - { date: 2026-10-21, event: published }

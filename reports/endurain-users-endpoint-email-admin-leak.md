@@ -15,6 +15,7 @@ credits:
   - { login: joaovitoriasilva, role: remediation_developer }
 timeline:
   - { date: 2026-10-23, event: reported }
+  - { date: 2026-10-23, event: triaged }
   - { date: 2026-10-26, event: patched }
   - { date: 2026-11-24, event: released, note: 0.21.0 }
   - { date: 2026-11-24, event: published }

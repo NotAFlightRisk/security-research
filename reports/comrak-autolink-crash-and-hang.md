@@ -14,6 +14,8 @@ fixes:
   - https://github.com/kivikakk/comrak/commit/6291310154c6f2331819bcc800ff50aee2f7aada
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: kivikakk, role: coordinator }
+  - { login: kivikakk, role: remediation_developer }
 timeline:
   - { date: 2026-09-06, event: reported }
   - { date: 2026-09-06, event: patched }

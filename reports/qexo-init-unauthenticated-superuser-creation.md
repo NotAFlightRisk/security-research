@@ -15,6 +15,7 @@ credits:
   - { login: am-abudu, role: remediation_developer }
 timeline:
   - { date: 2026-11-08, event: reported }
+  - { date: 2026-11-09, event: triaged }
   - { date: 2026-11-17, event: patched }
   - { date: 2026-11-17, event: released, note: 4.3.1 }
   - { date: 2026-11-17, event: published }

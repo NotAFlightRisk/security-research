@@ -16,6 +16,7 @@ credits:
   - { login: jstedfast, role: remediation_developer }
 timeline:
   - { date: 2026-09-15, event: reported }
+  - { date: 2026-09-16, event: triaged }
   - { date: 2026-09-16, event: patched }
   - { date: 2026-09-19, event: released, note: 4.18.1 }
   - { date: 2026-10-28, event: published }

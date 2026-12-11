@@ -12,6 +12,7 @@ fixes:
   - https://github.com/NaturalIntelligence/strnum/commit/2b9249a7a950325929138f0418b4d0cdec2df5c2
 credits:
   - { login: NotAFlightRisk, role: reporter }
+  - { login: lissy93, role: finder }
   - { login: amitguptagwl, role: remediation_developer }
 timeline:
   - { date: 2026-08-13, event: reported }

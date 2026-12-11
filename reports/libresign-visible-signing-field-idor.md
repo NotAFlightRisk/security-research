@@ -22,6 +22,7 @@ credits:
   - { login: vitormattos, role: remediation_developer }
 timeline:
   - { date: 2026-11-02, event: reported }
+  - { date: 2026-11-04, event: triaged }
   - { date: 2026-11-04, event: patched }
   - { date: 2026-11-04, event: released, note: '13.4.9, 14.2.9 and 15.0.12' }
   - { date: 2026-11-04, event: published }

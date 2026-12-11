@@ -15,6 +15,7 @@ credits:
   - { login: RDIL, role: remediation_developer }
 timeline:
   - { date: 2026-11-04, event: reported }
+  - { date: 2026-11-04, event: triaged }
   - { date: 2026-11-07, event: patched }
   - { date: 2026-11-07, event: released, note: 8.10.2 }
   - { date: 2026-11-07, event: published }

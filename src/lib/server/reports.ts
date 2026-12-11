@@ -2,6 +2,7 @@ import { parse } from 'yaml';
 import { cwes } from '#lib/cwes.ts';
 import { isEcosystem, type EcosystemKey } from '#lib/ecosystems.ts';
 import { isKind, type KindKey } from '#lib/kinds.ts';
+import { chronological } from '#lib/site.ts';
 import { milestones, roles, severities } from '#lib/types.ts';
 import type { Frontmatter, Report } from '#lib/types.ts';
 import { render } from './markdown.ts';
@@ -94,14 +95,13 @@ async function load(path: string, raw: string): Promise<Report> {
   if (found.length) throw new Error(`${path} ${found.join(', ')}`);
 
   const when = (event: string) => data.timeline.find((moment) => moment.event === event)?.date;
-  const timeline = data.timeline.toSorted((a, b) => a.date.localeCompare(b.date));
 
   return {
     ...data,
     slug,
     kind: (data.kind as KindKey | undefined) ?? cwes[data.cwes[0]].kind,
     ecosystem: data.ecosystem as EcosystemKey,
-    timeline,
+    timeline: chronological(data.timeline),
     published: when('published')!,
     reported: when('reported'),
     markdown: markdown.trim(),

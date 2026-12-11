@@ -20,6 +20,7 @@ credits:
   - { login: garciadias, role: remediation_reviewer }
 timeline:
   - { date: 2026-10-04, event: reported }
+  - { date: 2026-10-15, event: triaged }
   - { date: 2026-10-19, event: patched }
   - { date: 2026-11-18, event: released, note: 1.6.2 }
   - { date: 2026-11-20, event: published }

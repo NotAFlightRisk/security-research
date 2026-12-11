@@ -15,6 +15,7 @@ credits:
   - { login: giuseppe99barchetta, role: remediation_developer }
 timeline:
   - { date: 2026-10-27, event: reported }
+  - { date: 2026-10-27, event: triaged }
   - { date: 2026-10-27, event: patched }
   - { date: 2026-10-27, event: released, note: 3.2.0 }
   - { date: 2026-10-27, event: published }

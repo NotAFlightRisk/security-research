@@ -12,7 +12,6 @@ fixes:
   - https://github.com/hargata/lubelog/commit/767638d3862f81cfe6113ae509dacca84d53641f
 credits:
   - { login: NotAFlightRisk, role: reporter }
-  - { login: hargata, role: remediation_developer }
 timeline:
   - { date: 2026-11-17, event: reported }
   - { date: 2026-11-19, event: patched }

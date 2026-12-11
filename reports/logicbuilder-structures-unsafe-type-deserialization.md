@@ -16,6 +16,7 @@ credits:
   - { login: BlaiseD, role: remediation_developer }
 timeline:
   - { date: 2026-09-30, event: reported }
+  - { date: 2026-09-30, event: triaged }
   - { date: 2026-10-01, event: patched }
   - { date: 2026-10-01, event: released, note: 8.1.0 }
   - { date: 2026-10-02, event: published }

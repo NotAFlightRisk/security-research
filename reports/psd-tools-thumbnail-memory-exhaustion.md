@@ -17,6 +17,7 @@ credits:
   - { login: kyamagu, role: remediation_developer }
 timeline:
   - { date: 2026-09-26, event: reported }
+  - { date: 2026-09-28, event: triaged }
   - { date: 2026-09-28, event: patched }
   - { date: 2026-09-28, event: released, note: 1.21.0 }
   - { date: 2026-09-30, event: published }

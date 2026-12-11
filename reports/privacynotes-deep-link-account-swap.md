@@ -19,6 +19,7 @@ credits:
   - { login: LifetimeLabsDev, role: remediation_developer }
 timeline:
   - { date: 2026-09-08, event: reported }
+  - { date: 2026-09-08, event: triaged }
   - { date: 2026-09-08, event: patched }
   - { date: 2026-09-08, event: released, note: 0.507.5 }
   - { date: 2026-09-17, event: published }

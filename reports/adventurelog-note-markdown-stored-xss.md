@@ -19,6 +19,7 @@ credits:
   - { login: seanmorley15, role: remediation_developer }
 timeline:
   - { date: 2026-10-19, event: reported }
+  - { date: 2026-11-11, event: triaged }
   - { date: 2026-11-11, event: patched }
   - { date: 2026-11-24, event: released, note: 0.14.0 }
   - { date: 2026-11-24, event: published }

@@ -18,8 +18,11 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: fGeorjje, role: reporter }
   - { login: Hoishin, role: remediation_developer }
+  - { login: TreZc0, role: coordinator }
+  - { login: EwanLyon, role: coordinator }
 timeline:
   - { date: 2026-11-05, event: reported }
+  - { date: 2026-11-17, event: triaged }
   - { date: 2026-12-01, event: patched }
   - { date: 2026-12-01, event: released, note: '2.8.1, 2.5.4 and 2.2.6' }
   - { date: 2026-12-01, event: published }

@@ -18,9 +18,11 @@ credits:
   - { login: flavorjones, role: remediation_developer }
 timeline:
   - { date: 2026-09-04, event: reported }
+  - { date: 2026-09-13, event: triaged }
   - { date: 2026-11-02, event: patched }
   - { date: 2026-11-02, event: released, note: 2.25.3 }
   - { date: 2026-11-02, event: published }
+  - { date: 2026-11-10, event: cve }
   - { date: 2026-11-12, event: reviewed }
 links:
   - { label: 2.25.3 release notes, url: 'https://github.com/flavorjones/loofah/releases/tag/v2.25.3' }

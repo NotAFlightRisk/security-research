@@ -43,9 +43,11 @@ credits:
   - { login: kazupon, role: remediation_developer }
 timeline:
   - { date: 2026-09-22, event: reported }
+  - { date: 2026-10-10, event: triaged }
   - { date: 2026-10-10, event: patched }
   - { date: 2026-10-10, event: released, note: '11.4.14 and 12.0.0-alpha.5' }
   - { date: 2026-10-10, event: published }
+  - { date: 2026-10-27, event: cve }
   - { date: 2026-10-28, event: reviewed }
 links:
   - { label: 11.4.14 release notes, url: 'https://github.com/intlify/vue-i18n/releases/tag/v11.4.14' }

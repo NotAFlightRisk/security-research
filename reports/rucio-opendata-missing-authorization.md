@@ -17,8 +17,11 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
   - { login: bziemons, role: coordinator }
   - { login: lgiommi, role: remediation_developer }
+  - { login: bari12, role: remediation_reviewer }
+  - { login: labkode, role: coordinator }
 timeline:
   - { date: 2026-10-07, event: reported }
+  - { date: 2026-10-14, event: triaged }
   - { date: 2026-10-15, event: patched }
   - { date: 2026-10-16, event: released, note: 41.5.0 and 38.6.3 }
   - { date: 2026-10-16, event: published }

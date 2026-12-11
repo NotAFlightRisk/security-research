@@ -17,6 +17,7 @@ credits:
   - { login: benmcclelland, role: remediation_reviewer }
 timeline:
   - { date: 2026-09-28, event: reported }
+  - { date: 2026-09-29, event: triaged }
   - { date: 2026-09-29, event: patched }
   - { date: 2026-10-13, event: released, note: v1.9.0 }
   - { date: 2026-10-13, event: published }

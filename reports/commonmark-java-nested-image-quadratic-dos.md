@@ -16,6 +16,7 @@ credits:
   - { login: robinst, role: remediation_developer }
 timeline:
   - { date: 2026-09-23, event: reported }
+  - { date: 2026-10-22, event: triaged }
   - { date: 2026-10-22, event: patched }
   - { date: 2026-10-22, event: released, note: 0.31.0 }
   - { date: 2026-10-22, event: published }

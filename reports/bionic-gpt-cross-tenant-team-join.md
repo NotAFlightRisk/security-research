@@ -15,6 +15,7 @@ credits:
   - { login: tiswas247, role: remediation_developer }
 timeline:
   - { date: 2026-11-16, event: reported }
+  - { date: 2026-11-17, event: triaged }
   - { date: 2026-11-17, event: patched }
   - { date: 2026-11-17, event: released, note: 1.13.8 }
   - { date: 2026-11-17, event: published }

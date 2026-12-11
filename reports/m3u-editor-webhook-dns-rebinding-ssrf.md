@@ -15,6 +15,7 @@ credits:
   - { login: sparkison, role: remediation_developer }
 timeline:
   - { date: 2026-11-05, event: reported }
+  - { date: 2026-11-09, event: triaged }
   - { date: 2026-11-09, event: patched }
   - { date: 2026-11-11, event: released, note: 0.14.2 }
   - { date: 2026-11-11, event: published }

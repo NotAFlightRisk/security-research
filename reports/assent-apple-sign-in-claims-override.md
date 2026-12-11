@@ -21,9 +21,11 @@ credits:
   - { login: maennchen, role: coordinator }
 timeline:
   - { date: 2026-10-27, event: reported }
+  - { date: 2026-10-27, event: triaged }
   - { date: 2026-10-28, event: patched }
   - { date: 2026-10-28, event: released, note: 0.3.2 }
   - { date: 2026-10-30, event: published }
+  - { date: 2026-10-30, event: cve }
 links:
   - { label: 0.3.2 release notes, url: 'https://github.com/pow-auth/assent/releases/tag/v0.3.2' }
 ---

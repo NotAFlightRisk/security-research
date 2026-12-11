@@ -19,6 +19,7 @@ credits:
   - { login: lxsmnsyc, role: remediation_developer }
 timeline:
   - { date: 2026-08-14, event: reported }
+  - { date: 2026-08-22, event: triaged }
   - { date: 2026-08-22, event: patched }
   - { date: 2026-08-22, event: released, note: 1.6.3 }
   - { date: 2026-09-19, event: published }

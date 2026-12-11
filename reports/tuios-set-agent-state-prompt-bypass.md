@@ -16,6 +16,7 @@ credits:
   - { login: Gaurav-Gosain, role: remediation_developer }
 timeline:
   - { date: 2026-10-23, event: reported }
+  - { date: 2026-10-23, event: triaged }
   - { date: 2026-10-23, event: patched }
   - { date: 2026-10-25, event: released, note: 0.11.0 }
   - { date: 2026-10-25, event: published }

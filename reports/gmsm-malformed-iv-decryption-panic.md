@@ -17,6 +17,7 @@ credits:
   - { login: emmansun, role: remediation_developer }
 timeline:
   - { date: 2026-10-13, event: reported }
+  - { date: 2026-10-14, event: triaged }
   - { date: 2026-10-14, event: patched }
   - { date: 2026-10-14, event: published }
   - { date: 2026-10-23, event: released, note: 0.45.1 }

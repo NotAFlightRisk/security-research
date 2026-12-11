@@ -18,6 +18,7 @@ credits:
   - { login: cyyynthia, role: remediation_developer }
 timeline:
   - { date: 2026-08-28, event: reported }
+  - { date: 2026-08-30, event: triaged }
   - { date: 2026-09-15, event: patched }
   - { date: 2026-09-22, event: released, note: 1.9.0 }
   - { date: 2026-09-22, event: published }
