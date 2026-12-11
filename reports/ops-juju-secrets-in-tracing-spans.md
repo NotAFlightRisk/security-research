@@ -18,6 +18,7 @@ credits:
   - { login: tonyandrewmeyer, role: remediation_developer }
 timeline:
   - { date: 2026-09-29, event: reported }
+  - { date: 2026-09-29, event: triaged }
   - { date: 2026-10-01, event: patched }
   - { date: 2026-10-01, event: released, note: 3.8.3 }
   - { date: 2026-10-01, event: published }

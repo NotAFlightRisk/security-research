@@ -17,6 +17,7 @@ credits:
   - { login: erwindon, role: remediation_developer }
 timeline:
   - { date: 2026-11-10, event: reported }
+  - { date: 2026-11-10, event: triaged }
   - { date: 2026-11-10, event: patched }
   - { date: 2026-11-10, event: published }
   - { date: 2026-11-16, event: released, note: 1.35.0 }

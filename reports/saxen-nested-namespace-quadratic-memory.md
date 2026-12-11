@@ -18,6 +18,7 @@ credits:
   - { login: nikku, role: remediation_developer }
 timeline:
   - { date: 2026-08-30, event: reported }
+  - { date: 2026-09-15, event: triaged }
   - { date: 2026-09-21, event: patched }
   - { date: 2026-09-21, event: released, note: 11.2.0 }
   - { date: 2026-09-21, event: published }

@@ -19,6 +19,7 @@ credits:
   - { login: lgiommi, role: remediation_developer }
 timeline:
   - { date: 2026-10-07, event: reported }
+  - { date: 2026-10-14, event: triaged }
   - { date: 2026-10-15, event: patched }
   - { date: 2026-10-16, event: released, note: 41.5.0 and 38.6.3 }
   - { date: 2026-10-16, event: published }

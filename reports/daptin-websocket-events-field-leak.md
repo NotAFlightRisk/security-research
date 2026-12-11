@@ -15,6 +15,7 @@ credits:
   - { login: artpar, role: remediation_developer }
 timeline:
   - { date: 2026-10-31, event: reported }
+  - { date: 2026-10-31, event: triaged }
   - { date: 2026-10-31, event: patched }
   - { date: 2026-11-02, event: released, note: 0.13.45 }
   - { date: 2026-11-02, event: published }

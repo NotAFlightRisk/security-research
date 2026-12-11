@@ -20,9 +20,11 @@ credits:
   - { login: rjeffman, role: remediation_reviewer }
 timeline:
   - { date: 2026-09-11, event: reported }
+  - { date: 2026-09-11, event: triaged }
   - { date: 2026-09-14, event: patched }
   - { date: 2026-09-15, event: released, note: 1.6.1 }
   - { date: 2026-09-15, event: published }
+  - { date: 2026-09-15, event: cve }
 links:
   - { label: 1.6.1 release notes, url: 'https://github.com/latchset/jwcrypto/releases/tag/v1.6.1' }
 ---

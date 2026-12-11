@@ -24,11 +24,12 @@ credits:
   - { login: UlisesGascon, role: remediation_reviewer }
 timeline:
   - { date: 2026-08-13, event: reported }
+  - { date: 2026-08-13, event: triaged }
+  - { date: 2026-08-18, event: cve }
   - { date: 2026-08-21, event: patched, note: 4.x }
   - { date: 2026-08-22, event: patched, note: 3.x and 2.x }
   - { date: 2026-08-23, event: released, note: '4.1.3, 3.1.6 and 2.4.5' }
   - { date: 2026-08-23, event: published }
-  - { date: 2026-08-24, event: cve }
   - { date: 2026-09-02, event: reviewed }
 links:
   - { label: 4.1.3 release notes, url: 'https://github.com/fastify/fast-uri/releases/tag/v4.1.3' }

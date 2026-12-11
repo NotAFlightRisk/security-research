@@ -17,6 +17,7 @@ credits:
   - { login: Zeecka, role: coordinator }
 timeline:
   - { date: 2026-11-07, event: reported }
+  - { date: 2026-11-09, event: triaged }
   - { date: 2026-11-09, event: patched }
   - { date: 2026-11-09, event: released, note: 3.7.15 }
   - { date: 2026-11-22, event: published }

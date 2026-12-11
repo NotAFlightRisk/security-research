@@ -18,6 +18,7 @@ credits:
   - { login: nilsteampassnet, role: remediation_developer }
 timeline:
   - { date: 2026-10-23, event: reported }
+  - { date: 2026-10-23, event: triaged }
   - { date: 2026-10-26, event: patched }
   - { date: 2026-10-26, event: released, note: 3.2.3.3 }
   - { date: 2026-10-26, event: published }

@@ -15,6 +15,7 @@ credits:
   - { login: nesquena, role: remediation_developer }
 timeline:
   - { date: 2026-11-04, event: reported }
+  - { date: 2026-11-04, event: triaged }
   - { date: 2026-11-04, event: patched }
   - { date: 2026-11-04, event: released, note: 0.18.4 }
   - { date: 2026-11-04, event: published }

@@ -15,10 +15,11 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
 timeline:
   - { date: 2026-08-26, event: reported }
+  - { date: 2026-08-26, event: triaged }
   - { date: 2026-08-26, event: patched }
   - { date: 2026-08-27, event: released, note: 6.2.1 }
   - { date: 2026-08-27, event: published }
-  - { date: 2026-09-30, event: cve }
+  - { date: 2026-09-29, event: cve }
   - { date: 2026-10-01, event: reviewed }
 links:
   - { label: 6.2.1 release notes, url: 'https://github.com/patrickjuchli/basic-ftp/releases/tag/v6.2.1' }

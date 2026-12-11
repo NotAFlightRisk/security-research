@@ -16,6 +16,7 @@ credits:
   - { login: mariuszgromada, role: remediation_developer }
 timeline:
   - { date: 2026-09-28, event: reported }
+  - { date: 2026-09-30, event: triaged }
   - { date: 2026-10-25, event: patched }
   - { date: 2026-10-25, event: released, note: 6.1.2 }
   - { date: 2026-10-25, event: published }

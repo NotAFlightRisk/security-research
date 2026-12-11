@@ -21,6 +21,7 @@ credits:
   - { login: robertsLando, role: remediation_developer }
 timeline:
   - { date: 2026-08-22, event: reported }
+  - { date: 2026-09-15, event: triaged }
   - { date: 2026-09-15, event: patched }
   - { date: 2026-09-15, event: released, note: 1.1.3 }
   - { date: 2026-09-15, event: published }

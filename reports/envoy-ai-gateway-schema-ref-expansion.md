@@ -18,6 +18,7 @@ credits:
   - { login: mathetake, role: remediation_reviewer }
 timeline:
   - { date: 2026-10-01, event: reported }
+  - { date: 2026-10-02, event: triaged }
   - { date: 2026-10-02, event: patched }
   - { date: 2026-10-07, event: released, note: 1.2.0 }
   - { date: 2026-10-07, event: published }

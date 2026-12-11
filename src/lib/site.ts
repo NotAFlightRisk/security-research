@@ -1,4 +1,4 @@
-import type { Milestone, Moment } from './types.ts';
+import { milestones, type Milestone, type Moment } from './types.ts';
 
 export const site = {
   name: 'Peng.ly Security',
@@ -48,6 +48,21 @@ export const formatDate = (date: string) => dateFormat.format(new Date(date));
 
 export const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(to) - Date.parse(from)) / 864e5);
+
+const lifecycle = Object.keys(milestones);
+
+/** Oldest first, with a day's moments in the order they'd happen */
+export const chronological = (timeline: Moment[]) =>
+  timeline.toSorted(
+    (a, b) =>
+      a.date.localeCompare(b.date) || lifecycle.indexOf(a.event) - lifecycle.indexOf(b.event)
+  );
+
+/** The milestones worth a row, with the fix once: its release, or the merge if none */
+export function highlights(timeline: Moment[]) {
+  const released = timeline.some(({ event }) => event === 'released');
+  return timeline.filter(({ event }) => event !== 'reviewed' && !(released && event === 'patched'));
+}
 
 /** From the report to a fixed version being out, or to the fix merging if it never got a release */
 export function daysToFix(timeline: Moment[]) {

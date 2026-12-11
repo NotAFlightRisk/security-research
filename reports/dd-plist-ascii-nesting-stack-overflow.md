@@ -17,6 +17,7 @@ credits:
   - { login: 3breadt, role: remediation_developer }
 timeline:
   - { date: 2026-10-05, event: reported }
+  - { date: 2026-10-05, event: triaged }
   - { date: 2026-10-07, event: patched }
   - { date: 2026-10-07, event: released, note: '1.31' }
   - { date: 2026-10-09, event: published }

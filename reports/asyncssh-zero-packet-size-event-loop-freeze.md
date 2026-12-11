@@ -21,10 +21,11 @@ credits:
   - { login: jankesec, role: reporter }
   - { login: ronf, role: remediation_developer }
 timeline:
+  - { date: 2026-07-14, event: cve }
   - { date: 2026-07-23, event: published }
-  - { date: 2026-09-16, event: cve }
   - { date: 2026-09-17, event: reviewed }
-  - { date: 2026-09-22, event: reported }
+  - { date: 2026-09-22, event: reported, note: a gap in the fix }
+  - { date: 2026-09-22, event: triaged }
   - { date: 2026-09-26, event: patched }
   - { date: 2026-10-04, event: released, note: 2.24.1 }
 links:

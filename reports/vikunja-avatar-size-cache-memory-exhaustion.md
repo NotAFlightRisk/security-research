@@ -18,6 +18,7 @@ credits:
   - { login: kolaente, role: remediation_developer }
 timeline:
   - { date: 2026-10-12, event: reported }
+  - { date: 2026-10-14, event: triaged }
   - { date: 2026-10-20, event: patched }
   - { date: 2026-10-20, event: released, note: 2.7.1 }
   - { date: 2026-10-22, event: published }

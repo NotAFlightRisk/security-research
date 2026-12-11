@@ -15,6 +15,7 @@ credits:
   - { login: AlbertWeichselbraun, role: remediation_developer }
 timeline:
   - { date: 2026-09-27, event: reported }
+  - { date: 2026-09-28, event: triaged }
   - { date: 2026-09-29, event: patched }
   - { date: 2026-09-29, event: released, note: 2.7.5 }
   - { date: 2026-09-29, event: published }

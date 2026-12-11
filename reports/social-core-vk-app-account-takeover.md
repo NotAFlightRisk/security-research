@@ -18,6 +18,7 @@ credits:
   - { login: nijel, role: remediation_developer }
 timeline:
   - { date: 2026-09-16, event: reported }
+  - { date: 2026-09-16, event: triaged }
   - { date: 2026-09-16, event: patched }
   - { date: 2026-09-18, event: released, note: 5.1.1 }
   - { date: 2026-09-18, event: published }

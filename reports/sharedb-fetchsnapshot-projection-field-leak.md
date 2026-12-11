@@ -17,6 +17,7 @@ credits:
   - { login: alecgibson, role: remediation_developer }
 timeline:
   - { date: 2026-11-11, event: reported }
+  - { date: 2026-11-11, event: triaged }
   - { date: 2026-11-12, event: patched }
   - { date: 2026-11-12, event: released, note: 7.0.3 }
   - { date: 2026-11-12, event: published }

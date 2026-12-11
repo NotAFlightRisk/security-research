@@ -20,6 +20,7 @@ credits:
   - { login: wneessen, role: remediation_developer }
 timeline:
   - { date: 2026-09-29, event: reported }
+  - { date: 2026-11-02, event: triaged }
   - { date: 2026-11-08, event: patched }
   - { date: 2026-11-08, event: released, note: 0.8.2 }
   - { date: 2026-11-08, event: published }

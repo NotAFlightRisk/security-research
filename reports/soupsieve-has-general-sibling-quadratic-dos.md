@@ -20,7 +20,7 @@ timeline:
   - { date: 2026-09-23, event: patched }
   - { date: 2026-09-24, event: released, note: '2.10' }
   - { date: 2026-11-04, event: published }
-  - { date: 2026-11-12, event: cve }
+  - { date: 2026-11-10, event: cve }
   - { date: 2026-11-13, event: reviewed }
 links:
   - { label: 2.10 release notes, url: 'https://github.com/facelessuser/soupsieve/releases/tag/2.10' }

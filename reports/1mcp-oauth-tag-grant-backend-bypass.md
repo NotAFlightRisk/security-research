@@ -22,6 +22,7 @@ timeline:
   - { date: 2026-11-19, event: reported }
   - { date: 2026-11-23, event: patched }
   - { date: 2026-11-23, event: released, note: 0.40.2 }
+  - { date: 2026-11-25, event: triaged }
   - { date: 2026-11-25, event: published }
 links:
   - { label: 0.40.2 release notes, url: 'https://github.com/1mcp-app/agent/releases/tag/v0.40.2' }

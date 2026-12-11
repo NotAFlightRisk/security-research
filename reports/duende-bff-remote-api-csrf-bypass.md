@@ -20,6 +20,7 @@ credits:
   - { login: Erwinvandervalk, role: coordinator }
 timeline:
   - { date: 2026-09-27, event: reported }
+  - { date: 2026-09-27, event: triaged }
   - { date: 2026-10-07, event: patched }
   - { date: 2026-10-07, event: released, note: '4.3.1, 4.2.1, 4.1.3 and 4.0.4' }
   - { date: 2026-10-07, event: published }

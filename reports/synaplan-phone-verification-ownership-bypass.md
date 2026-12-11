@@ -15,6 +15,7 @@ credits:
   - { login: cristiangrxs, role: remediation_developer }
 timeline:
   - { date: 2026-11-12, event: reported }
+  - { date: 2026-11-24, event: triaged }
   - { date: 2026-11-24, event: patched }
   - { date: 2026-11-25, event: released, note: 5.10.2 }
   - { date: 2026-11-25, event: published }

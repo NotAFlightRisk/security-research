@@ -16,6 +16,7 @@ credits:
   - { login: jeremy-visionaid, role: remediation_developer }
 timeline:
   - { date: 2026-09-23, event: reported }
+  - { date: 2026-09-28, event: triaged }
   - { date: 2026-10-02, event: patched }
   - { date: 2026-10-26, event: released, note: 3.4.0 }
   - { date: 2026-10-26, event: published }

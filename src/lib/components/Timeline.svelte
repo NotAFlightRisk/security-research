@@ -1,21 +1,17 @@
 <script lang="ts">
-  import { daysBetween, formatDate } from '#lib/site.ts';
+  import { formatDate, highlights } from '#lib/site.ts';
   import { milestones, type Moment } from '#lib/types.ts';
 
   let { moments }: { moments: Moment[] } = $props();
 </script>
 
 <ol>
-  {#each moments as moment, i (moment)}
-    {@const gap = i > 0 ? daysBetween(moments[i - 1].date, moment.date) : 0}
+  {#each highlights(moments) as moment (moment)}
     <li class={moment.event}>
       <time datetime={moment.date}>{formatDate(moment.date)}</time>
       <span>
         {milestones[moment.event]}{#if moment.note}, <strong>{moment.note}</strong>{/if}
       </span>
-      {#if gap > 0}
-        <small class="muted">{gap === 1 ? 'a day' : `${gap} days`} later</small>
-      {/if}
     </li>
   {/each}
 </ol>
@@ -66,9 +62,5 @@
     color: var(--text-muted);
     font-size: var(--text-small);
     font-variant-numeric: tabular-nums;
-  }
-
-  small {
-    font-size: var(--text-tiny);
   }
 </style>

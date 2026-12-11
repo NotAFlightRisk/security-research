@@ -15,6 +15,7 @@ credits:
   - { login: ariacom, role: remediation_developer }
 timeline:
   - { date: 2026-10-05, event: reported }
+  - { date: 2026-10-05, event: triaged }
   - { date: 2026-10-05, event: patched }
   - { date: 2026-10-08, event: released, note: '10.2' }
   - { date: 2026-10-09, event: published }

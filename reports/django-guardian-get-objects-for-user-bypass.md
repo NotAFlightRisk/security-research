@@ -18,6 +18,7 @@ credits:
   - { login: Natgho, role: remediation_developer }
 timeline:
   - { date: 2026-09-27, event: reported }
+  - { date: 2026-10-04, event: triaged }
   - { date: 2026-10-12, event: patched }
   - { date: 2026-10-12, event: published }
   - { date: 2026-10-16, event: released, note: 3.5.1 }

@@ -15,6 +15,7 @@ credits:
   - { login: rahearn, role: remediation_developer }
 timeline:
   - { date: 2026-09-21, event: reported }
+  - { date: 2026-09-25, event: triaged }
   - { date: 2026-09-25, event: patched }
   - { date: 2026-09-25, event: released, note: 2.12.5 }
   - { date: 2026-09-25, event: published }

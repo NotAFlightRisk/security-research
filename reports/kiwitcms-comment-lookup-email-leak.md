@@ -20,6 +20,7 @@ credits:
   - { login: atodorov, role: remediation_developer }
 timeline:
   - { date: 2026-11-21, event: reported }
+  - { date: 2026-11-22, event: triaged }
   - { date: 2026-11-24, event: patched }
   - { date: 2026-11-24, event: released, note: '17.3' }
   - { date: 2026-11-24, event: published }

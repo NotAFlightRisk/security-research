@@ -18,6 +18,7 @@ credits:
   - { login: reckart, role: coordinator }
 timeline:
   - { date: 2026-10-22, event: reported }
+  - { date: 2026-10-24, event: triaged }
   - { date: 2026-10-25, event: patched }
   - { date: 2026-10-27, event: released, note: '42.2' }
   - { date: 2026-11-05, event: published }

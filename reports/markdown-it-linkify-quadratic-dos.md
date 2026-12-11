@@ -18,7 +18,7 @@ credits:
   - { login: NotAFlightRisk, role: reporter }
 timeline:
   - { date: 2026-08-19, event: reported }
-  - { date: 2026-08-20, event: accepted }
+  - { date: 2026-08-20, event: triaged }
   - { date: 2026-08-27, event: patched }
   - { date: 2026-08-27, event: released, note: 14.3.1 }
   - { date: 2026-08-27, event: released, note: 15.0.1 }
