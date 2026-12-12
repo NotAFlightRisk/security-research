@@ -2,13 +2,13 @@ import { ecosystems } from './ecosystems.ts';
 import { github } from './site.ts';
 import type { Link, Report } from './types.ts';
 
-/** "Commit 1a2b3c4" or "PR #12" rather than a raw link */
+/** "1a2b3c4 (commit)" or "#12 (PR)" rather than a raw link */
 export function fixLabel(url: string) {
   const { pathname } = new URL(url);
   const [, owner, repo, kind, id] = pathname.split('/');
-  if (kind === 'commit') return `Commit ${id.slice(0, 7)}`;
-  if (kind === 'pull') return `PR #${id}`;
-  if (kind === 'releases') return `Release ${pathname.split('/').pop()}`;
+  if (kind === 'commit') return `${id.slice(0, 7)} (commit)`;
+  if (kind === 'pull') return `#${id} (PR)`;
+  if (kind === 'releases') return `${pathname.split('/').pop()} (release)`;
   return `${owner}/${repo}`;
 }
 

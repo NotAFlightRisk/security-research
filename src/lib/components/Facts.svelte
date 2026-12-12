@@ -1,39 +1,33 @@
 <script lang="ts">
   import { cwes, mitre } from '#lib/cwes.ts';
-  import { ecosystems } from '#lib/ecosystems.ts';
   import { kinds } from '#lib/kinds.ts';
   import { fixLabel, links } from '#lib/links.ts';
-  import { advisoryUrl, cveUrl, cwePath, ecosystemPath, formatCount, github } from '#lib/site.ts';
-  import type { Downloads, RepoStats, Report } from '#lib/types.ts';
+  import { advisoryUrl, cveUrl, cwePath, github } from '#lib/site.ts';
+  import type { RepoStats, Report } from '#lib/types.ts';
   import External from '~icons/tabler/arrow-up-right';
   import Bug from '~icons/tabler/bug';
   import Chevron from '~icons/tabler/chevron-right';
-  import Code from '~icons/tabler/code';
-  import Download from '~icons/tabler/download';
-  import Fork from '~icons/tabler/git-fork';
   import Merge from '~icons/tabler/git-pull-request';
   import Gauge from '~icons/tabler/gauge';
   import Id from '~icons/tabler/fingerprint';
-  import Licence from '~icons/tabler/license';
   import Link from '~icons/tabler/link';
   import Box from '~icons/tabler/package';
   import Github from '~icons/tabler/brand-github';
-  import Star from '~icons/tabler/star';
   import Clock from '~icons/tabler/timeline';
   import Users from '~icons/tabler/users';
   import Credits from './Credits.svelte';
   import Cvss from './Cvss.svelte';
   import KindIcon from './KindIcon.svelte';
   import Severity from './Severity.svelte';
+  import Stats from './Stats.svelte';
   import Timeline from './Timeline.svelte';
 
   let {
     report,
     stats,
     downloads
-  }: { report: Omit<Report, 'markdown'>; stats: RepoStats; downloads?: Downloads } = $props();
+  }: { report: Omit<Report, 'markdown'>; stats: RepoStats; downloads?: number } = $props();
 
-  const ecosystem = $derived(ecosystems[report.ecosystem]);
   const extras = $derived(links(report));
   const packages = $derived([...Map.groupBy(report.packages, ({ name }) => name)]);
 </script>
@@ -119,9 +113,6 @@
         </tbody>
       </table>
     {/each}
-    <p class="muted">
-      From <a href={ecosystemPath(report.ecosystem)}>{ecosystem.name}</a>
-    </p>
   </section>
 
   {#if report.fixes.length}
@@ -169,21 +160,7 @@
     {#if stats.description}
       <p class="muted">{stats.description}</p>
     {/if}
-    <ul class="stats">
-      {#if stats.language}
-        <li><Code aria-hidden="true" /> {stats.language}</li>
-      {/if}
-      {#if stats.licence}
-        <li><Licence aria-hidden="true" /> {stats.licence}</li>
-      {/if}
-      <li><Star aria-hidden="true" /> {formatCount(stats.stars)} stars</li>
-      <li><Fork aria-hidden="true" /> {formatCount(stats.forks)} forks</li>
-      {#if downloads}
-        <li>
-          <Download aria-hidden="true" /> ~{formatCount(downloads.count)} downloads a {downloads.period}
-        </li>
-      {/if}
-    </ul>
+    <Stats {stats} {downloads} />
     <a class="button raised" href={github(report.repo)} target="_blank" rel="noopener">
       <Github aria-hidden="true" />
       {report.repo}
@@ -373,24 +350,6 @@
       height: var(--icon-small);
       color: var(--text-muted);
       vertical-align: -0.2em;
-    }
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-m);
-
-    & li {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2xs);
-    }
-
-    & :global(svg) {
-      width: var(--icon-small);
-      height: var(--icon-small);
-      color: var(--text-muted);
     }
   }
 

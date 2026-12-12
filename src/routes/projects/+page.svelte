@@ -1,6 +1,7 @@
 <script lang="ts">
   import Avatar from '#lib/components/Avatar.svelte';
   import Intro from '#lib/components/Intro.svelte';
+  import Stats from '#lib/components/Stats.svelte';
   import { plural, projectPath } from '#lib/site.ts';
 
   let { data } = $props();
@@ -15,12 +16,13 @@
   {#each data.projects as project (project)}
     <li>
       <a class="panel" href={projectPath(project.repo)}>
-        <Avatar login={project.repo.split('/')[0]} large />
-        <span>
+        <div class="top">
           <strong>{project.repo}</strong>
-          {#if project.description}<small class="muted">{project.description}</small>{/if}
-        </span>
-        <small class="muted count">{plural(project.count, 'report')}</small>
+          <Avatar login={project.repo.split('/')[0]} large />
+          <span class="muted">{plural(project.count, 'report')}</span>
+        </div>
+        <p>{project.stats.description}</p>
+        <Stats stats={project.stats} downloads={project.downloads} />
       </a>
     </li>
   {/each}
@@ -34,13 +36,15 @@
   }
 
   a {
-    display: flex;
-    align-items: center;
-    gap: var(--space-m);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-s);
     height: 100%;
     padding: var(--space-m);
+    font-size: var(--text-tiny);
     line-height: var(--leading-tight);
     text-decoration: none;
+    overflow-wrap: anywhere;
 
     @media (hover: hover) {
       &:hover {
@@ -49,19 +53,21 @@
     }
   }
 
-  span {
+  .top {
     display: grid;
-    gap: var(--space-2xs);
-    min-width: 0;
-    overflow-wrap: anywhere;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2xs) var(--space-m);
+
+    & :global(img) {
+      grid-row: span 2;
+    }
   }
 
-  small {
+  strong {
+    font-size: var(--text-base);
+  }
+
+  p {
     font-size: var(--text-small);
-  }
-
-  .count {
-    margin-left: auto;
-    white-space: nowrap;
   }
 </style>

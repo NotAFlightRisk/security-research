@@ -4,7 +4,7 @@
   import KindIcon from '#lib/components/KindIcon.svelte';
   import Severity from '#lib/components/Severity.svelte';
   import { kinds } from '#lib/kinds.ts';
-  import { advisoryUrl, cveUrl, formatDate, projectPath, reportPath } from '#lib/site.ts';
+  import { advisoryUrl, cveUrl, projectPath, reportPath } from '#lib/site.ts';
   import Left from '~icons/tabler/arrow-left';
   import Right from '~icons/tabler/arrow-right';
   import External from '~icons/tabler/arrow-up-right';
@@ -12,7 +12,6 @@
   let { data } = $props();
   const report = $derived(data.report);
   const owner = $derived(report.repo.split('/')[0]);
-  const minutes = $derived(Math.max(1, Math.round(data.words / 220)));
 </script>
 
 <article>
@@ -60,10 +59,6 @@
         </div>
       {/each}
     </dl>
-    <p class="muted when">
-      Published <time datetime={report.published}>{formatDate(report.published)}</time>
-      · {minutes} min read
-    </p>
   </header>
 
   <div class="layout">
@@ -117,7 +112,7 @@
   }
 
   h1 {
-    max-width: 30ch;
+    max-width: var(--measure);
     font-size: var(--text-report);
     line-height: var(--leading-tight);
     overflow-wrap: anywhere;
@@ -157,10 +152,6 @@
   .lede {
     max-width: var(--measure);
     font-size: var(--text-large);
-  }
-
-  .when {
-    font-size: var(--text-small);
   }
 
   /* the sidebar's down past the report on narrow screens, so the versions come up here too */

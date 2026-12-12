@@ -48,7 +48,6 @@ async function ask(url: string) {
 
 type Repo = {
   stargazers_count: number;
-  forks_count: number;
   language: string | null;
   license: { spdx_id: string } | null;
   description: string | null;
@@ -62,7 +61,6 @@ export const repoStats = memo(async (repo): Promise<RepoStats> => {
   const licence = data.license?.spdx_id;
   return {
     stars: data.stargazers_count,
-    forks: data.forks_count,
     language: data.language ?? undefined,
     licence: licence && licence !== 'NOASSERTION' ? licence : undefined,
     description: data.description?.trim() || undefined,

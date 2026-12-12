@@ -89,7 +89,6 @@ export type Listing = Card & {
 
 export type RepoStats = {
   stars: number;
-  forks: number;
   language?: string;
   licence?: string;
   description?: string;
@@ -97,8 +96,6 @@ export type RepoStats = {
   organisation: boolean;
   archived: boolean;
 };
-
-export type Downloads = { count: number; period: 'week' | 'month' };
 
 export type Crumb = { name: string; href: string };
 

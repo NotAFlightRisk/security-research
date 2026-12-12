@@ -1,5 +1,4 @@
 import type { EcosystemKey } from '#lib/ecosystems.ts';
-import type { Downloads } from '#lib/types.ts';
 import { memo } from './github.ts';
 
 const agent = 'security.peng.ly (https://github.com/NotAFlightRisk/security-research)';
@@ -36,14 +35,13 @@ const weekly: Partial<Record<EcosystemKey, (pkg: string) => Promise<number>>> = 
     )
 };
 
-const lookup = memo(async (key): Promise<Downloads | undefined> => {
+const lookup = memo(async (key): Promise<number | undefined> => {
   const [ecosystem, pkg] = key.split(' ') as [EcosystemKey, string];
   const count = weekly[ecosystem];
   if (!count) return undefined;
   try {
     // apps listed on a registry but installed some other way come back as 0, which says nothing
-    const found = await count(pkg);
-    return found ? { count: found, period: 'week' } : undefined;
+    return (await count(pkg)) || undefined;
   } catch (error) {
     // a nice to have, so a registry having a moment just leaves it off
     console.warn(`No download count for ${pkg}:`, (error as Error).message);
@@ -56,9 +54,6 @@ export const downloads = (ecosystem: EcosystemKey, pkg: string) => lookup(`${eco
 /** A week's downloads for each package, asked for one at a time so no registry gets a burst */
 export async function weeklyDownloads(packages: { ecosystem: EcosystemKey; name: string }[]) {
   const counts: (number | undefined)[] = [];
-  for (const { ecosystem, name } of packages) {
-    const found = await downloads(ecosystem, name);
-    counts.push(found?.period === 'week' ? found.count : undefined);
-  }
+  for (const { ecosystem, name } of packages) counts.push(await downloads(ecosystem, name));
   return counts;
 }
