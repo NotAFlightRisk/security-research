@@ -58,7 +58,8 @@ export const cwes: Record<string, Cwe> = {
   'CWE-88': {
     name: "Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')",
     kind: 'command-injection',
-    about: "Input lands in a command's arguments without escaping their separators, so it can add arguments of its own."
+    about:
+      "Input lands in a command's arguments without escaping their separators, so it can add arguments of its own."
   },
   'CWE-89': {
     name: "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
