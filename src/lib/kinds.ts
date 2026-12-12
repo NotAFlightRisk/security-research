@@ -36,7 +36,7 @@ export const kinds = {
     ]
   },
   redos: {
-    name: 'Regular expression denial of service',
+    name: 'Regular expression DoS',
     short: 'ReDoS',
     about: 'A regex that backtracks so badly on the wrong input that it never seems to finish.',
     icon: [

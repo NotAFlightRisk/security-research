@@ -73,7 +73,6 @@ export async function load({ params }) {
           programmingLanguage: stats.language
         }
       }
-    ],
-    words: markdown.split(/\s+/).length
+    ]
   };
 }
