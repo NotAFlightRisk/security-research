@@ -21,7 +21,6 @@ credits:
   - { login: dextmorgn, role: coordinator }
 timeline:
   - { date: 2026-11-06, event: reported }
-  - { date: 2026-12-05, event: triaged }
   - { date: 2026-12-05, event: patched }
   - { date: 2026-12-05, event: released, note: 1.2.14 }
   - { date: 2026-12-05, event: published }
