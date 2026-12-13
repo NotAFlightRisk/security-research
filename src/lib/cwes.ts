@@ -83,6 +83,11 @@ export const cwes: Record<string, Cwe> = {
     about:
       'Output gets built without escaping what came in, so input can break out and be read as markup or code.'
   },
+  'CWE-125': {
+    name: 'Out-of-bounds Read',
+    kind: 'info-leak',
+    about: "Code reads past the end of a buffer, so whatever's in memory next to it comes back too."
+  },
   'CWE-174': {
     name: 'Double Decoding of the Same Data',
     kind: 'decoding',
@@ -367,6 +372,12 @@ export const cwes: Record<string, Cwe> = {
     kind: 'access-control',
     about:
       'There is a permission check, but it checks the wrong thing, so the wrong people get through.'
+  },
+  'CWE-908': {
+    name: 'Use of Uninitialized Resource',
+    kind: 'info-leak',
+    about:
+      'Memory gets used before anything was written to it, so leftovers from earlier work leak out.'
   },
   'CWE-915': {
     name: 'Improperly Controlled Modification of Dynamically-Determined Object Attributes',
