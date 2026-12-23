@@ -284,6 +284,11 @@ export const cwes: Record<string, Cwe> = {
     kind: 'sql-injection',
     about: 'Input gets pasted into a Hibernate query, so it can rewrite the query.'
   },
+  'CWE-601': {
+    name: "URL Redirection to Untrusted Site ('Open Redirect')",
+    kind: 'open-redirect',
+    about: 'A link to a site you trust sends you straight on to wherever the attacker picked.'
+  },
   'CWE-611': {
     name: 'Improper Restriction of XML External Entity Reference',
     kind: 'info-leak',
