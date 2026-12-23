@@ -2,6 +2,7 @@
 title: Unbounded avatar size cache exhausts server memory
 summary: Any logged-in user can get Vikunja to keep a copy of their avatar at every size up to 1024, around a gigabyte per account, until the server runs out of memory.
 ghsa: GHSA-3x3m-2j93-w46j
+cve: CVE-2026-123523
 repo: go-vikunja/vikunja
 severity: medium
 cvss: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
@@ -22,6 +23,7 @@ timeline:
   - { date: 2026-10-20, event: patched }
   - { date: 2026-10-20, event: released, note: 2.7.1 }
   - { date: 2026-10-22, event: published }
+  - { date: 2026-11-06, event: cve }
 links:
   - { label: 2.7.1 release notes, url: 'https://github.com/go-vikunja/vikunja/releases/tag/v2.7.1' }
 ---
