@@ -2,6 +2,7 @@
   import { ecosystems, type EcosystemKey } from '#lib/ecosystems.ts';
   import Android from '~icons/ecosystems/android';
   import Maven from '~icons/ecosystems/apachemaven';
+  import Cplusplus from '~icons/ecosystems/cplusplus';
   import Dart from '~icons/ecosystems/dart';
   import Elixir from '~icons/ecosystems/elixir';
   import GithubActions from '~icons/ecosystems/githubactions';
@@ -28,6 +29,7 @@
     hex: Elixir,
     pub: Dart,
     'github-actions': GithubActions,
+    cpp: Cplusplus,
     android: Android,
     apps: Devices,
     'self-hosted': Server

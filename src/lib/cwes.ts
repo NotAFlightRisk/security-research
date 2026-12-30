@@ -249,6 +249,12 @@ export const cwes: Record<string, Cwe> = {
     about:
       "The screen shows something different from what's really happening, so you make a choice you wouldn't have."
   },
+  'CWE-476': {
+    name: 'NULL Pointer Dereference',
+    kind: 'crash',
+    about:
+      "The code uses a pointer without checking it's there, so a missing value crashes the program."
+  },
   'CWE-488': {
     name: 'Exposure of Data Element to Wrong Session',
     kind: 'info-leak',
