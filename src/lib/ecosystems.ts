@@ -56,6 +56,10 @@ export const ecosystems = {
     about: 'Actions that other repos run in their workflows.',
     page: (pkg) => `https://github.com/${pkg}`
   },
+  cpp: {
+    name: 'C++',
+    about: 'C and C++ libraries, usually built from source rather than installed from a registry.'
+  },
   android: {
     name: 'Android',
     about: 'Android apps, installed from an app store rather than a package registry.'
